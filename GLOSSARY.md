@@ -239,7 +239,7 @@ A tab showing one file of a plane, as a diff or its plain contents; it exists on
 _Avoid_: Editor, diff tab, file view
 
 **Gone plane**:
-A plane that disappeared or was renamed while it still has open sessions; its sessions keep running.
+A plane or draft plane that disappeared or was renamed after it was seen, until its plane id comes back; its open sessions keep running, and cc shows it only while it has some.
 _Avoid_: Dead plane, orphan
 
 **Draft plane**:
