@@ -266,10 +266,36 @@ export type ClientInfo_Serialize = {
  *  `instance` is random per daemon process, so a reconnecting client can
  *  tell a dropped connection from a restarted daemon.
  */
-export type DaemonInfo = {
+export type DaemonInfo = DaemonInfo_Serialize | DaemonInfo_Deserialize;
+
+/**
+ *  `instance` is random per daemon process, so a reconnecting client can
+ *  tell a dropped connection from a restarted daemon.
+ */
+export type DaemonInfo_Deserialize = {
 	name: string,
 	version: string,
 	instance: string,
+	/**
+	 *  Identifies the daemon's build, which `version` doesn't: a client that
+	 *  ships a daemon compares it to tell an older build still running.
+	 */
+	build?: string | null,
+};
+
+/**
+ *  `instance` is random per daemon process, so a reconnecting client can
+ *  tell a dropped connection from a restarted daemon.
+ */
+export type DaemonInfo_Serialize = {
+	name: string,
+	version: string,
+	instance: string,
+	/**
+	 *  Identifies the daemon's build, which `version` doesn't: a client that
+	 *  ships a daemon compares it to tell an older build still running.
+	 */
+	build?: string | null,
 };
 
 /**
@@ -561,14 +587,14 @@ export type HelloResult = HelloResult_Serialize | HelloResult_Deserialize;
 /**  `protocolVersion` is the version both ends speak from here on. */
 export type HelloResult_Deserialize = {
 	protocolVersion: number,
-	daemon: DaemonInfo,
+	daemon: DaemonInfo_Deserialize,
 	capabilities: Capability_Deserialize[],
 };
 
 /**  `protocolVersion` is the version both ends speak from here on. */
 export type HelloResult_Serialize = {
 	protocolVersion: number,
-	daemon: DaemonInfo,
+	daemon: DaemonInfo_Serialize,
 	capabilities: Capability_Serialize[],
 };
 
