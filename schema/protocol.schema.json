@@ -443,6 +443,13 @@
     "DaemonInfo": {
       "description": "`instance` is random per daemon process, so a reconnecting client can\ntell a dropped connection from a restarted daemon.",
       "properties": {
+        "build": {
+          "description": "Identifies the daemon's build, which `version` doesn't: a client that\nships a daemon compares it to tell an older build still running.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "instance": {
           "type": "string"
         },

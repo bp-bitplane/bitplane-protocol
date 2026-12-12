@@ -46,6 +46,10 @@ pub struct DaemonInfo {
     pub name: String,
     pub version: String,
     pub instance: String,
+    /// Identifies the daemon's build, which `version` doesn't: a client that
+    /// ships a daemon compares it to tell an older build still running.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub build: Option<String>,
 }
 
 /// `restore: false` hangs up every session and forgets it; `true` leaves
