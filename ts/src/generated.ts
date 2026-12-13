@@ -269,18 +269,9 @@ export type ClaudeCommandSource =
 /**  The first `claude` on the Claude-terminal `PATH`. */
 "path" | "unknown";
 
-export type ClientInfo = ClientInfo_Serialize | ClientInfo_Deserialize;
-
-export type ClientInfo_Deserialize = {
+export type ClientInfo = {
 	name: string,
 	version: string,
-	via?: string | null,
-};
-
-export type ClientInfo_Serialize = {
-	name: string,
-	version: string,
-	via?: string | null,
 };
 
 /**
@@ -467,6 +458,57 @@ export type FsReadParams_Serialize = {
 	maxBytes?: number | null,
 };
 
+/**
+ *  `gateway.hello`, the first request on a gateway connection. The ranges
+ *  are the same protocol versions the daemon `hello` negotiates.
+ */
+export type GatewayHelloParams = {
+	protocolVersion: number,
+	minProtocolVersion: number,
+	client: ClientInfo,
+};
+
+/**
+ *  `daemonVersion` is the daemon version the gateway embeds for its
+ *  gateway-run hosts.
+ */
+export type GatewayHelloResult = {
+	protocolVersion: number,
+	gateway: GatewayInfo,
+	daemonVersion: string,
+};
+
+export type GatewayHost = {
+	id: string,
+	run: HostRun,
+	transport: HostTransport,
+	status: HostStatus,
+};
+
+/**
+ *  The reply to `gateway.hosts.watch` and every `gateway.hosts.changed`:
+ *  always the whole host list.
+ */
+export type GatewayHosts = {
+	hosts: GatewayHost[],
+};
+
+/**  `instance` is random per gateway process. */
+export type GatewayInfo = {
+	name: string,
+	version: string,
+	instance: string,
+	mode: GatewayMode,
+};
+
+export type GatewayMode = 
+/**  Started by cc; exits a while after its last client. */
+"onDemand" | 
+/**  Run by the user; runs until stopped. */
+"explicit" | 
+/**  Any mode this build does not know, from a newer peer. */
+"unknown";
+
 export type GitChange = GitChange_Serialize | GitChange_Deserialize;
 
 export type GitChangeKind = "modified" | "typeChanged" | "added" | "deleted" | "renamed" | "copied" | "conflicted" | 
@@ -609,26 +651,10 @@ export type GitTracking = {
  *  `protocolVersion` is the newest version the client speaks,
  *  `minProtocolVersion` the oldest.
  */
-export type HelloParams = HelloParams_Serialize | HelloParams_Deserialize;
-
-/**
- *  `protocolVersion` is the newest version the client speaks,
- *  `minProtocolVersion` the oldest.
- */
-export type HelloParams_Deserialize = {
+export type HelloParams = {
 	protocolVersion: number,
 	minProtocolVersion: number,
-	client: ClientInfo_Deserialize,
-};
-
-/**
- *  `protocolVersion` is the newest version the client speaks,
- *  `minProtocolVersion` the oldest.
- */
-export type HelloParams_Serialize = {
-	protocolVersion: number,
-	minProtocolVersion: number,
-	client: ClientInfo_Serialize,
+	client: ClientInfo,
 };
 
 /**  `protocolVersion` is the version both ends speak from here on. */
@@ -649,6 +675,50 @@ export type HelloResult_Serialize = {
 	capabilities: Capability_Serialize[],
 	settings: SettingsSummary_Serialize,
 };
+
+export type HostErrorPhase = 
+/**  `ssh` failed; the message is its stderr. */
+"ssh" | 
+/**  The host answered but no compatible daemon could be bridged. */
+"bridge" | 
+/**  The gateway could not unpack or check its local daemon. */
+"install" | 
+/**  A restart's shutdown did not finish in time. */
+"shutdown" | 
+/**  The local instance is already running outside this gateway. */
+"owned" | 
+/**  Any phase this build does not know, from a newer peer. */
+"unknown";
+
+/**  Who starts the host's daemon. */
+export type HostRun = 
+/**  The gateway unpacks, starts, restarts and updates it. */
+"gateway" | 
+/**  The user does; the gateway only connects. */
+"user" | 
+/**  Any value this build does not know, from a newer peer. */
+"unknown";
+
+export type HostStatus = 
+/**  No host connection; the last one ended cleanly. */
+{ state: "idle" } | 
+/**  A bridge is not live yet, unpacking the local binary included. */
+{ state: "connecting" } | { state: "restarting" } | 
+/**  At least one host connection is live. */
+{ state: "ready" } | 
+/**  Cleared by the next success. */
+{ state: "error"; phase: HostErrorPhase; message: string } | 
+/**  Any state this build does not know, from a newer peer. */
+{ state: "unknown" };
+
+/**  How the gateway reaches the host's daemon. */
+export type HostTransport = 
+/**  A local instance on the gateway's own machine. */
+"local" | 
+/**  System `ssh`. */
+"system" | 
+/**  Any value this build does not know, from a newer peer. */
+"unknown";
 
 export type Id = number | string;
 

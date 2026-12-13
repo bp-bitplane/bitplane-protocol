@@ -12,6 +12,10 @@ use bitplane_protocol::{
         Blob, FsChanged, FsEntry, FsEntryKind, FsListResult, FsPathParams, FsReadParams,
         WatchParams,
     },
+    gateway::{
+        GatewayHelloParams, GatewayHelloResult, GatewayHost, GatewayHosts, GatewayInfo,
+        GatewayMode, HostErrorPhase, HostRun, HostStatus, HostTransport,
+    },
     git::{
         GitChange, GitChangeKind, GitHead, GitRepo, GitRev, GitShowParams, GitStatus,
         GitStatusParams, GitStatusResult, GitTracking,
@@ -58,6 +62,16 @@ pub fn typescript() -> String {
         .register::<DaemonInfo>()
         .register::<Capability>()
         .register::<DaemonShutdownParams>()
+        .register::<GatewayHelloParams>()
+        .register::<GatewayHelloResult>()
+        .register::<GatewayInfo>()
+        .register::<GatewayMode>()
+        .register::<GatewayHosts>()
+        .register::<GatewayHost>()
+        .register::<HostTransport>()
+        .register::<HostRun>()
+        .register::<HostStatus>()
+        .register::<HostErrorPhase>()
         .register::<Settings>()
         .register::<SettingsFile>()
         .register::<SettingsLoaded>()
@@ -159,6 +173,9 @@ pub fn json_schema() -> String {
     generator.subschema_for::<HelloParams>();
     generator.subschema_for::<HelloResult>();
     generator.subschema_for::<DaemonShutdownParams>();
+    generator.subschema_for::<GatewayHelloParams>();
+    generator.subschema_for::<GatewayHelloResult>();
+    generator.subschema_for::<GatewayHosts>();
     generator.subschema_for::<Settings>();
     generator.subschema_for::<SettingsSetParams>();
     generator.subschema_for::<SessionOpenParams>();

@@ -52,7 +52,6 @@ fn negotiation_picks_the_newest_shared_version() {
         client: ClientInfo {
             name: "t".into(),
             version: "0".into(),
-            via: None,
         },
     };
     assert_eq!(negotiate(&client(1, 3), 1, 2), Some(2));
