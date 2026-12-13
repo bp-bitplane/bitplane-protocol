@@ -11,7 +11,7 @@ Each milestone is a wayfinder map (label `wayfinder:map`) in this repo. Its deci
 | Map | State |
 |---|---|
 | [Map: M1 — bitplane-sessiond locally, with bitplane-cc moved onto it](https://github.com/bp-bitplane/bitplane-protocol/issues/42) | done |
-| [Map: M1.1 — sessiond and cc settings](https://github.com/bp-bitplane/bitplane-protocol/issues/43) | decisions done, spec next |
+| [Map: M1.1 — sessiond and cc settings](https://github.com/bp-bitplane/bitplane-protocol/issues/43) | done |
 | [Map: M2 — personal gateway over system SSH](https://github.com/bp-bitplane/bitplane-protocol/issues/44) | charting |
 | [Map: M2.1 — cc in the tray and a second agent backend](https://github.com/bp-bitplane/bitplane-protocol/issues/45) | decisions only |
 | [Map: M2.5 — gateway auth](https://github.com/bp-bitplane/bitplane-protocol/issues/46) | decisions only |
