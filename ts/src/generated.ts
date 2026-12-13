@@ -248,6 +248,27 @@ export type Capability_Serialize = {
 	info?: unknown | null,
 };
 
+export type Capture = {
+	enabled: boolean,
+	timeoutSecs: number,
+	status: CaptureStatus,
+};
+
+/**  `failed`: the daemon's own environment is the base layer instead. */
+export type CaptureStatus = "ok" | "disabled" | { failed: string } | "unknown";
+
+/**  `path` is `null` when no `claude` was found. */
+export type ClaudeCommand = {
+	path: string | null,
+	source: ClaudeCommandSource,
+};
+
+export type ClaudeCommandSource = 
+/**  `[agent.claude] command`. */
+"setting" | 
+/**  The first `claude` on the Claude-terminal `PATH`. */
+"path" | "unknown";
+
 export type ClientInfo = ClientInfo_Serialize | ClientInfo_Deserialize;
 
 export type ClientInfo_Deserialize = {
@@ -336,6 +357,13 @@ export type ErrorCode =
 "UNKNOWN_JOB" | 
 /**  `job.cancel` on a job that already finished. */
 "JOB_FINISHED" | 
+/**  `settings.set` against a `revision` the file no longer has. */
+"SETTINGS_CHANGED" | 
+/**
+ *  `settings.set` would leave the file unloadable, or the file already
+ *  is; sent with `INVALID_PARAMS`.
+ */
+"SETTINGS_INVALID" | 
 /**  Any code this build does not know, from a newer peer. */
 "UNKNOWN";
 
@@ -350,6 +378,28 @@ export type ErrorData_Serialize = {
 	code: ErrorCode,
 	detail?: unknown | null,
 };
+
+/**
+ *  `invalid`, `unreadable` and `newerVersion` mean the daemon loads no settings and
+ *  `settings.set` refuses to write.
+ */
+export type FileStatus = "ok" | "missing" | 
+/**  Not valid TOML; `line` and `col` are 1-based. */
+({ invalid: {
+	message: string,
+	line: number,
+	col: number,
+} }) & { newerVersion?: never; unreadable?: never } | 
+/**  The file exists but couldn't be read, e.g. permission denied. */
+({ unreadable: {
+	message: string,
+} }) & { invalid?: never; newerVersion?: never } | 
+/**  Written for a daemon that knows a newer `version`. */
+({ newerVersion: {
+	version: number,
+} }) & { invalid?: never; unreadable?: never } | 
+/**  Any status this build does not know, from a newer peer. */
+"unknown";
 
 /**
  *  The `fs.changed` event: the watched folder `path` changed, or with
@@ -589,6 +639,7 @@ export type HelloResult_Deserialize = {
 	protocolVersion: number,
 	daemon: DaemonInfo_Deserialize,
 	capabilities: Capability_Deserialize[],
+	settings?: SettingsSummary_Deserialize,
 };
 
 /**  `protocolVersion` is the version both ends speak from here on. */
@@ -596,6 +647,7 @@ export type HelloResult_Serialize = {
 	protocolVersion: number,
 	daemon: DaemonInfo_Serialize,
 	capabilities: Capability_Serialize[],
+	settings: SettingsSummary_Serialize,
 };
 
 export type Id = number | string;
@@ -763,6 +815,10 @@ export type Job_Serialize = {
 	 */
 	detail: unknown,
 };
+
+export type NextSettings = {
+	warnings: SettingsWarning[],
+} & Resolved;
 
 export type Notification = Notification_Serialize | Notification_Deserialize;
 
@@ -981,6 +1037,15 @@ export type Request_Serialize = {
 	id: Id,
 	method: string,
 	params?: unknown | null,
+};
+
+export type Resolved = {
+	/**  Only the variables the file names; `null` is unset. */
+	env: { [key in string]: string | null },
+	agentClaudeEnv: { [key in string]: string | null },
+	claudeCommand: ClaudeCommand,
+	shell: Shell,
+	capture: Capture,
 };
 
 /**  `id` is `null` only when the request it answers could not be read. */
@@ -1238,6 +1303,101 @@ export type Session_Serialize = {
 	attachments: number,
 };
 
+/**  In `[env]` and `[agent.claude.env]`, `false` unsets the variable. */
+export type SettingValue = string | boolean | number;
+
+/**  The reply to `settings.get` and `settings.set`. */
+export type Settings = {
+	path: string,
+	/**  A hash of the file's bytes; `null` while the file is missing. */
+	revision: string | null,
+	file: SettingsFile,
+	/**  What this daemon instance started with. */
+	loaded: SettingsLoaded,
+	/**  The file differs from what this instance loaded. */
+	pendingRestart: boolean,
+	/**  What is running. */
+	effective: Resolved,
+	/**
+	 *  The file now, resolved against this instance's login-shell capture.
+	 *  Its `capture.status` is the capture it was resolved against, not a
+	 *  prediction of the next start's.
+	 */
+	next: NextSettings,
+};
+
+/**  The file as it is now, saved edits not yet in effect included. */
+export type SettingsFile = {
+	status: FileStatus,
+	/**  The TOML document as JSON; `null` unless the file parses. */
+	document: unknown | null,
+};
+
+export type SettingsLoaded = {
+	revision: string | null,
+	status: FileStatus,
+	warnings: SettingsWarning[],
+};
+
+export type SettingsOp = { op: "set"; path: string[]; value: SettingValue } | { op: "remove"; path: string[] };
+
+/**
+ *  `settings.set`: `ops` apply all or none. `revision` is the one the client
+ *  last read (`null` for a missing file); a mismatch is `SETTINGS_CHANGED`.
+ *  A write that would leave the file unloadable, or any write to an
+ *  `invalid` / `newerVersion` file, is `INVALID_PARAMS` with `SETTINGS_INVALID`.
+ */
+export type SettingsSetParams = {
+	revision: string | null,
+	ops: SettingsOp[],
+};
+
+/**
+ *  `hello`'s settings: enough to badge a host without `settings.get`.
+ *  `warnings` counts the loaded file's.
+ */
+export type SettingsSummary = SettingsSummary_Serialize | SettingsSummary_Deserialize;
+
+/**
+ *  `hello`'s settings: enough to badge a host without `settings.get`.
+ *  `warnings` counts the loaded file's.
+ */
+export type SettingsSummary_Deserialize = {
+	/**  The file was not loaded: invalid TOML or a newer `version`. */
+	error?: string | null,
+	captureError?: string | null,
+	warnings: number,
+};
+
+/**
+ *  `hello`'s settings: enough to badge a host without `settings.get`.
+ *  `warnings` counts the loaded file's.
+ */
+export type SettingsSummary_Serialize = {
+	/**  The file was not loaded: invalid TOML or a newer `version`. */
+	error?: string | null,
+	captureError?: string | null,
+	warnings: number,
+};
+
+/**  A problem with one entry; the rest of the file still applies. */
+export type SettingsWarning = {
+	path: string[],
+	kind: WarningKind,
+	message: string,
+};
+
+export type Shell = {
+	path: string,
+	source: ShellSource,
+};
+
+export type ShellSource = 
+/**  `[terminal] shell`. */
+"setting" | 
+/**  `$SHELL`, the account database, then `/bin/sh`. */
+"fallback" | "unknown";
+
 export type Size = {
 	cols: number,
 	rows: number,
@@ -1254,6 +1414,22 @@ export type Tracking = "hooks" | "poll" |
 export type WaitingReason = "permission" | "input" | "other" | 
 /**  Any reason this build does not know, from a newer peer. */
 "unknown";
+
+export type WarningKind = 
+/**  `${VAR}` names a variable the layer below doesn't define. */
+"undefinedVariable" | 
+/**  A malformed `${…}`; the entry is ignored. */
+"badExpansion" | 
+/**  A variable the daemon sets itself; the entry is ignored. */
+"protectedVariable" | 
+/**  A value of the wrong type or out of range; the default applies. */
+"invalidValue" | 
+/**  `[agent.claude] command` is relative, missing or not executable. */
+"badCommand" | 
+/**  `[terminal] shell` is relative, missing or not executable. */
+"badShell" | 
+/**  A key this daemon doesn't know; ignored. */
+"unknownKey" | "unknown";
 
 /**
  *  `fs.watch` and `git.watch`: replaces this connection's scope of the

@@ -32,6 +32,11 @@ use bitplane_protocol::{
         SessionListResult, SessionOpenAgent, SessionOpenParams, SessionRef, SessionRenameParams,
         SessionResult, SessionStatus, Size,
     },
+    settings::{
+        Capture, CaptureStatus, ClaudeCommand, ClaudeCommandSource, FileStatus, NextSettings,
+        Resolved, SettingValue, Settings, SettingsFile, SettingsLoaded, SettingsOp,
+        SettingsSetParams, SettingsSummary, SettingsWarning, Shell, ShellSource, WarningKind,
+    },
 };
 
 pub const TYPESCRIPT_PATH: &str = "ts/src/generated.ts";
@@ -53,6 +58,24 @@ pub fn typescript() -> String {
         .register::<DaemonInfo>()
         .register::<Capability>()
         .register::<DaemonShutdownParams>()
+        .register::<Settings>()
+        .register::<SettingsFile>()
+        .register::<SettingsLoaded>()
+        .register::<FileStatus>()
+        .register::<Resolved>()
+        .register::<NextSettings>()
+        .register::<ClaudeCommand>()
+        .register::<ClaudeCommandSource>()
+        .register::<Shell>()
+        .register::<ShellSource>()
+        .register::<Capture>()
+        .register::<CaptureStatus>()
+        .register::<SettingsWarning>()
+        .register::<WarningKind>()
+        .register::<SettingsSetParams>()
+        .register::<SettingsOp>()
+        .register::<SettingValue>()
+        .register::<SettingsSummary>()
         .register::<Session>()
         .register::<SessionStatus>()
         .register::<Size>()
@@ -136,6 +159,8 @@ pub fn json_schema() -> String {
     generator.subschema_for::<HelloParams>();
     generator.subschema_for::<HelloResult>();
     generator.subschema_for::<DaemonShutdownParams>();
+    generator.subschema_for::<Settings>();
+    generator.subschema_for::<SettingsSetParams>();
     generator.subschema_for::<SessionOpenParams>();
     generator.subschema_for::<SessionResult>();
     generator.subschema_for::<SessionListResult>();

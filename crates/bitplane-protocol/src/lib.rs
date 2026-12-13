@@ -12,6 +12,7 @@ mod open_enum;
 pub mod plane;
 pub mod rpc;
 pub mod session;
+pub mod settings;
 
 pub use error::{ErrorCode, ErrorData, RpcError};
 pub use frame::{Frame, FrameError, Kind, decode_envelope};
@@ -25,6 +26,10 @@ pub mod method {
     pub const HELLO: &str = "hello";
     /// Replies once the sessions are saved or hung up, then the daemon exits.
     pub const DAEMON_SHUTDOWN: &str = "daemon.shutdown";
+
+    /// Root methods, always available: the host's sessiond settings file.
+    pub const SETTINGS_GET: &str = "settings.get";
+    pub const SETTINGS_SET: &str = "settings.set";
 
     pub const JOB_LIST: &str = "job.list";
     /// Replaces this connection's log scope.
