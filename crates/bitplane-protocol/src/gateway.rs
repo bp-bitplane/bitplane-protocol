@@ -164,6 +164,17 @@ pub enum HostErrorPhase {
 
 crate::open_enum::deserialize_as_unknown!(HostErrorPhase, [Ssh, Bridge, Install, Shutdown, Owned]);
 
+/// `gateway.hosts.restart`: gateway-run hosts only. `update` starts the
+/// gateway's daemon version instead of the running one.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct GatewayHostsRestartParams {
+    pub id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub update: Option<bool>,
+}
+
 /// WebSocket close codes on a host connection.
 pub mod close {
     /// The upstream ended after it was live.

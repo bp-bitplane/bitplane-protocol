@@ -938,6 +938,24 @@
       ],
       "type": "object"
     },
+    "GatewayHostsRestartParams": {
+      "description": "`gateway.hosts.restart`: gateway-run hosts only. `update` starts the\ngateway's daemon version instead of the running one.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "update": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
     "GatewayInfo": {
       "description": "`instance` is random per gateway process.",
       "properties": {

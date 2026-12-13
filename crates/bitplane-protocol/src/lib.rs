@@ -33,6 +33,8 @@ pub mod method {
     pub const GATEWAY_HOSTS_WATCH: &str = "gateway.hosts.watch";
     /// Event: the whole host list.
     pub const GATEWAY_HOSTS_CHANGED: &str = "gateway.hosts.changed";
+    /// Resolves once the host is `ready` again; refused on user-run hosts.
+    pub const GATEWAY_HOSTS_RESTART: &str = "gateway.hosts.restart";
     /// Replies once the sessions are saved or hung up, then the daemon exits.
     pub const DAEMON_SHUTDOWN: &str = "daemon.shutdown";
 

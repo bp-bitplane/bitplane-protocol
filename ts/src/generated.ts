@@ -493,6 +493,30 @@ export type GatewayHosts = {
 	hosts: GatewayHost[],
 };
 
+/**
+ *  `gateway.hosts.restart`: gateway-run hosts only. `update` starts the
+ *  gateway's daemon version instead of the running one.
+ */
+export type GatewayHostsRestartParams = GatewayHostsRestartParams_Serialize | GatewayHostsRestartParams_Deserialize;
+
+/**
+ *  `gateway.hosts.restart`: gateway-run hosts only. `update` starts the
+ *  gateway's daemon version instead of the running one.
+ */
+export type GatewayHostsRestartParams_Deserialize = {
+	id: string,
+	update?: boolean | null,
+};
+
+/**
+ *  `gateway.hosts.restart`: gateway-run hosts only. `update` starts the
+ *  gateway's daemon version instead of the running one.
+ */
+export type GatewayHostsRestartParams_Serialize = {
+	id: string,
+	update?: boolean | null,
+};
+
 /**  `instance` is random per gateway process. */
 export type GatewayInfo = {
 	name: string,

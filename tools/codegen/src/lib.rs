@@ -13,8 +13,9 @@ use bitplane_protocol::{
         WatchParams,
     },
     gateway::{
-        GatewayHelloParams, GatewayHelloResult, GatewayHost, GatewayHosts, GatewayInfo,
-        GatewayMode, HostErrorPhase, HostRun, HostStatus, HostTransport,
+        GatewayHelloParams, GatewayHelloResult, GatewayHost, GatewayHosts,
+        GatewayHostsRestartParams, GatewayInfo, GatewayMode, HostErrorPhase, HostRun, HostStatus,
+        HostTransport,
     },
     git::{
         GitChange, GitChangeKind, GitHead, GitRepo, GitRev, GitShowParams, GitStatus,
@@ -68,6 +69,7 @@ pub fn typescript() -> String {
         .register::<GatewayMode>()
         .register::<GatewayHosts>()
         .register::<GatewayHost>()
+        .register::<GatewayHostsRestartParams>()
         .register::<HostTransport>()
         .register::<HostRun>()
         .register::<HostStatus>()
@@ -176,6 +178,7 @@ pub fn json_schema() -> String {
     generator.subschema_for::<GatewayHelloParams>();
     generator.subschema_for::<GatewayHelloResult>();
     generator.subschema_for::<GatewayHosts>();
+    generator.subschema_for::<GatewayHostsRestartParams>();
     generator.subschema_for::<Settings>();
     generator.subschema_for::<SettingsSetParams>();
     generator.subschema_for::<SessionOpenParams>();

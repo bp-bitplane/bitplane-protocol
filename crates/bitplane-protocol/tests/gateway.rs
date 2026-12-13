@@ -1,8 +1,9 @@
 use bitplane_protocol::{
     ClientInfo,
     gateway::{
-        GatewayHelloParams, GatewayHelloResult, GatewayHost, GatewayHosts, GatewayInfo,
-        GatewayMode, HostErrorPhase, HostRun, HostStatus, HostTransport,
+        GatewayHelloParams, GatewayHelloResult, GatewayHost, GatewayHosts,
+        GatewayHostsRestartParams, GatewayInfo, GatewayMode, HostErrorPhase, HostRun, HostStatus,
+        HostTransport,
     },
     hello::overlap,
     subcommand::{StatusLine, VersionLine},
@@ -178,5 +179,23 @@ fn the_subcommand_lines_round_trip() {
             busy_agents: 1,
         },
         json!({"sessions": 3, "busyAgents": 1}),
+    );
+}
+
+#[test]
+fn restart_params_round_trip_with_and_without_update() {
+    round_trip(
+        GatewayHostsRestartParams {
+            id: "local".into(),
+            update: None,
+        },
+        json!({"id": "local"}),
+    );
+    round_trip(
+        GatewayHostsRestartParams {
+            id: "work".into(),
+            update: Some(true),
+        },
+        json!({"id": "work", "update": true}),
     );
 }
