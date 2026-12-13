@@ -57,6 +57,11 @@ pub enum ErrorCode {
     UnknownJob,
     /// `job.cancel` on a job that already finished.
     JobFinished,
+    /// `settings.set` against a `revision` the file no longer has.
+    SettingsChanged,
+    /// `settings.set` would leave the file unloadable, or the file already
+    /// is; sent with `INVALID_PARAMS`.
+    SettingsInvalid,
     /// Any code this build does not know, from a newer peer.
     Unknown,
 }
@@ -79,6 +84,8 @@ crate::open_enum::deserialize_as_unknown!(
         BpRefused,
         UnknownJob,
         JobFinished,
+        SettingsChanged,
+        SettingsInvalid,
     ]
 );
 

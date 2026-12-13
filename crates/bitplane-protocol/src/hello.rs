@@ -35,6 +35,8 @@ pub struct HelloResult {
     pub protocol_version: u32,
     pub daemon: DaemonInfo,
     pub capabilities: Vec<Capability>,
+    #[serde(default)]
+    pub settings: crate::settings::SettingsSummary,
 }
 
 /// `instance` is random per daemon process, so a reconnecting client can

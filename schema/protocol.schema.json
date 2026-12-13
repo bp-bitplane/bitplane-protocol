@@ -419,6 +419,90 @@
       ],
       "type": "object"
     },
+    "Capture": {
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "status": {
+          "$ref": "#/$defs/CaptureStatus"
+        },
+        "timeoutSecs": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "enabled",
+        "timeoutSecs",
+        "status"
+      ],
+      "type": "object"
+    },
+    "CaptureStatus": {
+      "description": "`failed`: the daemon's own environment is the base layer instead.",
+      "oneOf": [
+        {
+          "enum": [
+            "ok",
+            "disabled",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "failed": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "failed"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ClaudeCommand": {
+      "description": "`path` is `null` when no `claude` was found.",
+      "properties": {
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/ClaudeCommandSource"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "ClaudeCommandSource": {
+      "oneOf": [
+        {
+          "enum": [
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "setting",
+          "description": "`[agent.claude] command`.",
+          "type": "string"
+        },
+        {
+          "const": "path",
+          "description": "The first `claude` on the Claude-terminal `PATH`.",
+          "type": "string"
+        }
+      ]
+    },
     "ClientInfo": {
       "properties": {
         "name": {
@@ -554,6 +638,16 @@
           "type": "string"
         },
         {
+          "const": "SETTINGS_CHANGED",
+          "description": "`settings.set` against a `revision` the file no longer has.",
+          "type": "string"
+        },
+        {
+          "const": "SETTINGS_INVALID",
+          "description": "`settings.set` would leave the file unloadable, or the file already\nis; sent with `INVALID_PARAMS`.",
+          "type": "string"
+        },
+        {
           "const": "UNKNOWN",
           "description": "Any code this build does not know, from a newer peer.",
           "type": "string"
@@ -571,6 +665,100 @@
         "code"
       ],
       "type": "object"
+    },
+    "FileStatus": {
+      "description": "`invalid`, `unreadable` and `newerVersion` mean the daemon loads no settings and\n`settings.set` refuses to write.",
+      "oneOf": [
+        {
+          "enum": [
+            "ok",
+            "missing"
+          ],
+          "type": "string"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Not valid TOML; `line` and `col` are 1-based.",
+          "properties": {
+            "invalid": {
+              "properties": {
+                "col": {
+                  "format": "uint32",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "line": {
+                  "format": "uint32",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "message",
+                "line",
+                "col"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "invalid"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The file exists but couldn't be read, e.g. permission denied.",
+          "properties": {
+            "unreadable": {
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "message"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "unreadable"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Written for a daemon that knows a newer `version`.",
+          "properties": {
+            "newerVersion": {
+              "properties": {
+                "version": {
+                  "format": "uint32",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "version"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "newerVersion"
+          ],
+          "type": "object"
+        },
+        {
+          "const": "unknown",
+          "description": "Any status this build does not know, from a newer peer.",
+          "type": "string"
+        }
+      ]
     },
     "FsChanged": {
       "description": "The `fs.changed` event: the watched folder `path` changed, or with\n`gone` it cannot be watched and has left the scope.",
@@ -977,6 +1165,12 @@
           "format": "uint32",
           "minimum": 0,
           "type": "integer"
+        },
+        "settings": {
+          "$ref": "#/$defs/SettingsSummary",
+          "default": {
+            "warnings": 0
+          }
         }
       },
       "required": [
@@ -1281,6 +1475,53 @@
       ],
       "type": "object"
     },
+    "NextSettings": {
+      "properties": {
+        "agentClaudeEnv": {
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": "object"
+        },
+        "capture": {
+          "$ref": "#/$defs/Capture"
+        },
+        "claudeCommand": {
+          "$ref": "#/$defs/ClaudeCommand"
+        },
+        "env": {
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": "Only the variables the file names; `null` is unset.",
+          "type": "object"
+        },
+        "shell": {
+          "$ref": "#/$defs/Shell"
+        },
+        "warnings": {
+          "items": {
+            "$ref": "#/$defs/SettingsWarning"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "env",
+        "agentClaudeEnv",
+        "claudeCommand",
+        "shell",
+        "capture",
+        "warnings"
+      ],
+      "type": "object"
+    },
     "Notification": {
       "properties": {
         "jsonrpc": {
@@ -1575,6 +1816,46 @@
         "jsonrpc",
         "id",
         "method"
+      ],
+      "type": "object"
+    },
+    "Resolved": {
+      "properties": {
+        "agentClaudeEnv": {
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": "object"
+        },
+        "capture": {
+          "$ref": "#/$defs/Capture"
+        },
+        "claudeCommand": {
+          "$ref": "#/$defs/ClaudeCommand"
+        },
+        "env": {
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": "Only the variables the file names; `null` is unset.",
+          "type": "object"
+        },
+        "shell": {
+          "$ref": "#/$defs/Shell"
+        }
+      },
+      "required": [
+        "env",
+        "agentClaudeEnv",
+        "claudeCommand",
+        "shell",
+        "capture"
       ],
       "type": "object"
     },
@@ -1947,6 +2228,255 @@
         }
       ]
     },
+    "SettingValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "format": "int32",
+          "type": "integer"
+        }
+      ],
+      "description": "In `[env]` and `[agent.claude.env]`, `false` unsets the variable."
+    },
+    "Settings": {
+      "description": "The reply to `settings.get` and `settings.set`.",
+      "properties": {
+        "effective": {
+          "$ref": "#/$defs/Resolved",
+          "description": "What is running."
+        },
+        "file": {
+          "$ref": "#/$defs/SettingsFile"
+        },
+        "loaded": {
+          "$ref": "#/$defs/SettingsLoaded",
+          "description": "What this daemon instance started with."
+        },
+        "next": {
+          "$ref": "#/$defs/NextSettings",
+          "description": "The file now, resolved against this instance's login-shell capture.\nIts `capture.status` is the capture it was resolved against, not a\nprediction of the next start's."
+        },
+        "path": {
+          "type": "string"
+        },
+        "pendingRestart": {
+          "description": "The file differs from what this instance loaded.",
+          "type": "boolean"
+        },
+        "revision": {
+          "description": "A hash of the file's bytes; `null` while the file is missing.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "file",
+        "loaded",
+        "pendingRestart",
+        "effective",
+        "next"
+      ],
+      "type": "object"
+    },
+    "SettingsFile": {
+      "description": "The file as it is now, saved edits not yet in effect included.",
+      "properties": {
+        "document": {
+          "description": "The TOML document as JSON; `null` unless the file parses."
+        },
+        "status": {
+          "$ref": "#/$defs/FileStatus"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object"
+    },
+    "SettingsLoaded": {
+      "properties": {
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/FileStatus"
+        },
+        "warnings": {
+          "items": {
+            "$ref": "#/$defs/SettingsWarning"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "warnings"
+      ],
+      "type": "object"
+    },
+    "SettingsOp": {
+      "oneOf": [
+        {
+          "properties": {
+            "op": {
+              "const": "set",
+              "type": "string"
+            },
+            "path": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "value": {
+              "$ref": "#/$defs/SettingValue"
+            }
+          },
+          "required": [
+            "op",
+            "path",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "op": {
+              "const": "remove",
+              "type": "string"
+            },
+            "path": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "op",
+            "path"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "SettingsSetParams": {
+      "description": "`settings.set`: `ops` apply all or none. `revision` is the one the client\nlast read (`null` for a missing file); a mismatch is `SETTINGS_CHANGED`.\nA write that would leave the file unloadable, or any write to an\n`invalid` / `newerVersion` file, is `INVALID_PARAMS` with `SETTINGS_INVALID`.",
+      "properties": {
+        "ops": {
+          "items": {
+            "$ref": "#/$defs/SettingsOp"
+          },
+          "type": "array"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "ops"
+      ],
+      "type": "object"
+    },
+    "SettingsSummary": {
+      "description": "`hello`'s settings: enough to badge a host without `settings.get`.\n`warnings` counts the loaded file's.",
+      "properties": {
+        "captureError": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "error": {
+          "description": "The file was not loaded: invalid TOML or a newer `version`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "warnings": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "warnings"
+      ],
+      "type": "object"
+    },
+    "SettingsWarning": {
+      "description": "A problem with one entry; the rest of the file still applies.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/WarningKind"
+        },
+        "message": {
+          "type": "string"
+        },
+        "path": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "path",
+        "kind",
+        "message"
+      ],
+      "type": "object"
+    },
+    "Shell": {
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/ShellSource"
+        }
+      },
+      "required": [
+        "path",
+        "source"
+      ],
+      "type": "object"
+    },
+    "ShellSource": {
+      "oneOf": [
+        {
+          "enum": [
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "setting",
+          "description": "`[terminal] shell`.",
+          "type": "string"
+        },
+        {
+          "const": "fallback",
+          "description": "`$SHELL`, the account database, then `/bin/sh`.",
+          "type": "string"
+        }
+      ]
+    },
     "Size": {
       "properties": {
         "cols": {
@@ -1998,6 +2528,51 @@
         {
           "const": "unknown",
           "description": "Any reason this build does not know, from a newer peer.",
+          "type": "string"
+        }
+      ]
+    },
+    "WarningKind": {
+      "oneOf": [
+        {
+          "enum": [
+            "unknown"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "undefinedVariable",
+          "description": "`${VAR}` names a variable the layer below doesn't define.",
+          "type": "string"
+        },
+        {
+          "const": "badExpansion",
+          "description": "A malformed `${…}`; the entry is ignored.",
+          "type": "string"
+        },
+        {
+          "const": "protectedVariable",
+          "description": "A variable the daemon sets itself; the entry is ignored.",
+          "type": "string"
+        },
+        {
+          "const": "invalidValue",
+          "description": "A value of the wrong type or out of range; the default applies.",
+          "type": "string"
+        },
+        {
+          "const": "badCommand",
+          "description": "`[agent.claude] command` is relative, missing or not executable.",
+          "type": "string"
+        },
+        {
+          "const": "badShell",
+          "description": "`[terminal] shell` is relative, missing or not executable.",
+          "type": "string"
+        },
+        {
+          "const": "unknownKey",
+          "description": "A key this daemon doesn't know; ignored.",
           "type": "string"
         }
       ]
