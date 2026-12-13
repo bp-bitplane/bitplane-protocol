@@ -50,6 +50,10 @@ _Avoid_: Daemon (when meaning one version's process), versioned daemon
 Stopping the session daemon on request so a new daemon instance starts and restores every session; it is how saved settings and newly installed tools take effect.
 _Avoid_: Restart (alone; that is restarting an exited session), reload
 
+**Daemon update**:
+A daemon restart that starts a newer daemon version, which takes over the old instance's sessions; it happens only when the user asks for it.
+_Avoid_: Upgrade, auto-update
+
 **Module**:
 A part of the daemon that owns one namespace of protocol methods and events, such as `session` or `agent`; a host may lack one, and the client is told at hello. The root module owns the methods with no namespace.
 _Avoid_: Plugin, service, component
