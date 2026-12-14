@@ -902,6 +902,13 @@
     },
     "GatewayHost": {
       "properties": {
+        "icon": {
+          "description": "The icon the host's config names for it; clients pick a default when absent.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "id": {
           "type": "string"
         },
@@ -2260,6 +2267,13 @@
         },
         "id": {
           "type": "string"
+        },
+        "lastActiveAt": {
+          "default": 0,
+          "description": "Unix milliseconds: when the session's agent last finished a turn, else when\nthe session was created. `0` from a daemon that predates it.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
         },
         "name": {
           "description": "The user's name for the session, set by `session.rename`.",

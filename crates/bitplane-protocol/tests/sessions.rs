@@ -146,6 +146,7 @@ fn an_agent_terminal_names_its_kind_and_a_regular_one_has_no_agent() {
         "id": "5b0c", "seq": 1, "root": "/r", "agent": {"kind": "claude"},
         "status": {"state": "spawnFailed", "error": "claude not found on PATH"},
         "rootGone": false, "size": {"cols": 80, "rows": 24}, "attachments": 0,
+        "lastActiveAt": 0,
     });
     let decoded: Session = serde_json::from_value(session.clone()).unwrap();
     assert_eq!(decoded.agent.as_ref().unwrap().kind, "claude");
@@ -188,4 +189,25 @@ fn lifecycle_methods_use_the_spec_names() {
     assert_eq!(method::SESSION_RESTART, "session.restart");
     assert_eq!(method::SESSION_BUSY, "session.busy");
     assert_eq!(method::SESSION_RENAME, "session.rename");
+}
+
+#[test]
+fn a_session_carries_its_last_activity_and_an_older_daemon_reports_zero() {
+    let session: Session = serde_json::from_value(json!({
+        "id": "5b0c", "seq": 1, "root": "/r", "status": {"state": "running"},
+        "size": {"cols": 80, "rows": 24}, "attachments": 0, "lastActiveAt": 1_765_756_800_000u64,
+    }))
+    .unwrap();
+    assert_eq!(session.last_active_at, 1_765_756_800_000);
+    assert_eq!(
+        serde_json::to_value(&session).unwrap()["lastActiveAt"],
+        1_765_756_800_000u64
+    );
+
+    let older: Session = serde_json::from_value(json!({
+        "id": "5b0c", "seq": 1, "root": "/r", "status": {"state": "running"},
+        "size": {"cols": 80, "rows": 24}, "attachments": 0,
+    }))
+    .unwrap();
+    assert_eq!(older.last_active_at, 0);
 }

@@ -73,6 +73,9 @@ pub struct GatewayHost {
     pub run: HostRun,
     pub transport: HostTransport,
     pub status: HostStatus,
+    /// The icon the host's config names for it; clients pick a default when absent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub icon: Option<String>,
 }
 
 /// Who starts the host's daemon.

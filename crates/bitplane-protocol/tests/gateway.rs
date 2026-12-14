@@ -65,24 +65,28 @@ fn the_host_list_round_trips_with_every_status() {
                     run: HostRun::Gateway,
                     transport: HostTransport::Local,
                     status: HostStatus::Ready,
+                    icon: Some("laptop".into()),
                 },
                 GatewayHost {
                     id: "a".into(),
                     run: HostRun::User,
                     transport: HostTransport::System,
                     status: HostStatus::Idle,
+                    icon: None,
                 },
                 GatewayHost {
                     id: "b".into(),
                     run: HostRun::User,
                     transport: HostTransport::System,
                     status: HostStatus::Connecting,
+                    icon: None,
                 },
                 GatewayHost {
                     id: "c".into(),
                     run: HostRun::User,
                     transport: HostTransport::System,
                     status: HostStatus::Restarting,
+                    icon: None,
                 },
                 GatewayHost {
                     id: "d".into(),
@@ -92,12 +96,13 @@ fn the_host_list_round_trips_with_every_status() {
                         phase: HostErrorPhase::Ssh,
                         message: "Permission denied".into(),
                     },
+                    icon: None,
                 },
             ],
         },
         json!({
             "hosts": [
-                {"id": "local", "run": "gateway", "transport": "local", "status": {"state": "ready"}},
+                {"id": "local", "run": "gateway", "transport": "local", "status": {"state": "ready"}, "icon": "laptop"},
                 {"id": "a", "run": "user", "transport": "system", "status": {"state": "idle"}},
                 {"id": "b", "run": "user", "transport": "system", "status": {"state": "connecting"}},
                 {"id": "c", "run": "user", "transport": "system", "status": {"state": "restarting"}},
