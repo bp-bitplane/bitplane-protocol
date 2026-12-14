@@ -5,6 +5,7 @@ pub mod agent;
 pub mod error;
 pub mod frame;
 pub mod fs;
+pub mod gateway;
 pub mod git;
 pub mod hello;
 pub mod job;
@@ -13,6 +14,7 @@ pub mod plane;
 pub mod rpc;
 pub mod session;
 pub mod settings;
+pub mod subcommand;
 
 pub use error::{ErrorCode, ErrorData, RpcError};
 pub use frame::{Frame, FrameError, Kind, decode_envelope};
@@ -24,6 +26,17 @@ pub use rpc::{Id, Message, Notification, Request, Response};
 
 pub mod method {
     pub const HELLO: &str = "hello";
+
+    /// Gateway connection only; must be its first request.
+    pub const GATEWAY_HELLO: &str = "gateway.hello";
+    /// Answers with the host list, then sends `gateway.hosts.changed`.
+    pub const GATEWAY_HOSTS_WATCH: &str = "gateway.hosts.watch";
+    /// Event: the whole host list.
+    pub const GATEWAY_HOSTS_CHANGED: &str = "gateway.hosts.changed";
+    /// Resolves once the host is `ready` again; refused on user-run hosts.
+    pub const GATEWAY_HOSTS_RESTART: &str = "gateway.hosts.restart";
+    /// Replies, then the gateway exits; refused by an explicit gateway.
+    pub const GATEWAY_SHUTDOWN: &str = "gateway.shutdown";
     /// Replies once the sessions are saved or hung up, then the daemon exits.
     pub const DAEMON_SHUTDOWN: &str = "daemon.shutdown";
 

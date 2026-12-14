@@ -510,12 +510,6 @@
         },
         "version": {
           "type": "string"
-        },
-        "via": {
-          "type": [
-            "string",
-            "null"
-          ]
         }
       },
       "required": [
@@ -860,6 +854,151 @@
       ],
       "type": "object"
     },
+    "GatewayHelloParams": {
+      "description": "`gateway.hello`, the first request on a gateway connection. The ranges\nare the same protocol versions the daemon `hello` negotiates.",
+      "properties": {
+        "client": {
+          "$ref": "#/$defs/ClientInfo"
+        },
+        "minProtocolVersion": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocolVersion": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "minProtocolVersion",
+        "client"
+      ],
+      "type": "object"
+    },
+    "GatewayHelloResult": {
+      "description": "`daemonVersion` is the daemon version the gateway embeds for its\ngateway-run hosts.",
+      "properties": {
+        "daemonVersion": {
+          "type": "string"
+        },
+        "gateway": {
+          "$ref": "#/$defs/GatewayInfo"
+        },
+        "protocolVersion": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "gateway",
+        "daemonVersion"
+      ],
+      "type": "object"
+    },
+    "GatewayHost": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "run": {
+          "$ref": "#/$defs/HostRun"
+        },
+        "status": {
+          "$ref": "#/$defs/HostStatus"
+        },
+        "transport": {
+          "$ref": "#/$defs/HostTransport"
+        }
+      },
+      "required": [
+        "id",
+        "run",
+        "transport",
+        "status"
+      ],
+      "type": "object"
+    },
+    "GatewayHosts": {
+      "description": "The reply to `gateway.hosts.watch` and every `gateway.hosts.changed`:\nalways the whole host list.",
+      "properties": {
+        "hosts": {
+          "items": {
+            "$ref": "#/$defs/GatewayHost"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "hosts"
+      ],
+      "type": "object"
+    },
+    "GatewayHostsRestartParams": {
+      "description": "`gateway.hosts.restart`: gateway-run hosts only. `update` starts the\ngateway's daemon version instead of the running one.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "update": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "GatewayInfo": {
+      "description": "`instance` is random per gateway process.",
+      "properties": {
+        "instance": {
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/GatewayMode"
+        },
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "instance",
+        "mode"
+      ],
+      "type": "object"
+    },
+    "GatewayMode": {
+      "oneOf": [
+        {
+          "const": "onDemand",
+          "description": "Started by cc; exits a while after its last client.",
+          "type": "string"
+        },
+        {
+          "const": "explicit",
+          "description": "Run by the user; runs until stopped.",
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "description": "Any mode this build does not know, from a newer peer.",
+          "type": "string"
+        }
+      ]
+    },
     "GitChange": {
       "properties": {
         "from": {
@@ -1179,6 +1318,169 @@
         "capabilities"
       ],
       "type": "object"
+    },
+    "HostErrorPhase": {
+      "oneOf": [
+        {
+          "const": "ssh",
+          "description": "`ssh` failed; the message is its stderr.",
+          "type": "string"
+        },
+        {
+          "const": "bridge",
+          "description": "The host answered but no compatible daemon could be bridged.",
+          "type": "string"
+        },
+        {
+          "const": "install",
+          "description": "The gateway could not unpack or check its local daemon.",
+          "type": "string"
+        },
+        {
+          "const": "shutdown",
+          "description": "A restart's shutdown did not finish in time.",
+          "type": "string"
+        },
+        {
+          "const": "owned",
+          "description": "The local instance is already running outside this gateway.",
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "description": "Any phase this build does not know, from a newer peer.",
+          "type": "string"
+        }
+      ]
+    },
+    "HostRun": {
+      "description": "Who starts the host's daemon.",
+      "oneOf": [
+        {
+          "const": "gateway",
+          "description": "The gateway unpacks, starts, restarts and updates it.",
+          "type": "string"
+        },
+        {
+          "const": "user",
+          "description": "The user does; the gateway only connects.",
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "description": "Any value this build does not know, from a newer peer.",
+          "type": "string"
+        }
+      ]
+    },
+    "HostStatus": {
+      "oneOf": [
+        {
+          "description": "No host connection; the last one ended cleanly.",
+          "properties": {
+            "state": {
+              "const": "idle",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "A bridge is not live yet, unpacking the local binary included.",
+          "properties": {
+            "state": {
+              "const": "connecting",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "state": {
+              "const": "restarting",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "At least one host connection is live.",
+          "properties": {
+            "state": {
+              "const": "ready",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Cleared by the next success.",
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "phase": {
+              "$ref": "#/$defs/HostErrorPhase"
+            },
+            "state": {
+              "const": "error",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state",
+            "phase",
+            "message"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Any state this build does not know, from a newer peer.",
+          "properties": {
+            "state": {
+              "const": "unknown",
+              "type": "string"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "HostTransport": {
+      "description": "How the gateway reaches the host's daemon.",
+      "oneOf": [
+        {
+          "const": "local",
+          "description": "A local instance on the gateway's own machine.",
+          "type": "string"
+        },
+        {
+          "const": "system",
+          "description": "System `ssh`.",
+          "type": "string"
+        },
+        {
+          "const": "unknown",
+          "description": "Any value this build does not know, from a newer peer.",
+          "type": "string"
+        }
+      ]
     },
     "Id": {
       "anyOf": [

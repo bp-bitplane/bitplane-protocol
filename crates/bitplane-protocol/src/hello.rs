@@ -22,8 +22,6 @@ pub struct HelloParams {
 pub struct ClientInfo {
     pub name: String,
     pub version: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub via: Option<String>,
 }
 
 /// `protocolVersion` is the version both ends speak from here on.
@@ -79,8 +77,17 @@ pub struct Capability {
     pub info: Option<Value>,
 }
 
-/// The newest version inside both ranges, if any.
+/// The newest version inside both ranges, if any: compatibility is the
+/// ranges overlapping.
 pub fn negotiate(client: &HelloParams, daemon_min: u32, daemon_max: u32) -> Option<u32> {
-    let version = client.protocol_version.min(daemon_max);
-    (version >= client.min_protocol_version.max(daemon_min)).then_some(version)
+    overlap(
+        (client.min_protocol_version, client.protocol_version),
+        (daemon_min, daemon_max),
+    )
+}
+
+/// The newest version inside both `(min, max)` ranges, if any.
+pub fn overlap(a: (u32, u32), b: (u32, u32)) -> Option<u32> {
+    let version = a.1.min(b.1);
+    (version >= a.0.max(b.0)).then_some(version)
 }
