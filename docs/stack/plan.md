@@ -12,7 +12,7 @@ Each milestone is a wayfinder map (label `wayfinder:map`) in this repo. Its deci
 |---|---|
 | [Map: M1 — bitplane-sessiond locally, with bitplane-cc moved onto it](https://github.com/bp-bitplane/bitplane-protocol/issues/42) | done |
 | [Map: M1.1 — sessiond and cc settings](https://github.com/bp-bitplane/bitplane-protocol/issues/43) | done |
-| [Map: M2 — personal gateway over system SSH](https://github.com/bp-bitplane/bitplane-protocol/issues/44) | charting |
+| [Map: M2 — personal gateway over system SSH](https://github.com/bp-bitplane/bitplane-protocol/issues/44) | decisions done, spec next |
 | [Map: M2.1 — cc in the tray and a second agent backend](https://github.com/bp-bitplane/bitplane-protocol/issues/45) | decisions only |
 | [Map: M2.5 — gateway auth](https://github.com/bp-bitplane/bitplane-protocol/issues/46) | decisions only |
 | [Map: M3 — Docker driver](https://github.com/bp-bitplane/bitplane-protocol/issues/47) | decisions only |
@@ -43,6 +43,7 @@ Ruled out of a milestone, with no milestone yet.
 - **Per-plane and per-project env** — M1.1 has host-wide `[env]` and `[agent.claude.env]` only.
 - **sessiond settings other than env and launching** — scrollback size and knobs unrelated to launching wait for a need ([sessiond settings beyond env](https://github.com/bp-bitplane/bitplane-sessiond/issues/56)).
 - **[Upstream the libghostty-vt formatter gaps](https://github.com/bp-bitplane/bitplane-protocol/issues/7)** — M1 accepts the gap ([Primary screen under an alt-screen app](https://github.com/bp-bitplane/bitplane-sessiond/issues/8)).
+- **Opening remote planes in an editor** — M2 opens only local planes in VS Code ([Opening a remote plane in an editor](https://github.com/bp-bitplane/bitplane-cc/issues/64)).
 
 ---
 
