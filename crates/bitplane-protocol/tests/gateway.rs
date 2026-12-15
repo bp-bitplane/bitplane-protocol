@@ -2,8 +2,8 @@ use bitplane_protocol::{
     ClientInfo,
     gateway::{
         GatewayHelloParams, GatewayHelloResult, GatewayHost, GatewayHosts,
-        GatewayHostsRestartParams, GatewayInfo, GatewayMode, HostErrorPhase, HostRun, HostStatus,
-        HostTransport,
+        GatewayHostsRestartParams, GatewayHostsSetIconParams, GatewayInfo, GatewayMode,
+        HostErrorPhase, HostRun, HostStatus, HostTransport,
     },
     hello::overlap,
     subcommand::{StatusLine, VersionLine},
@@ -66,6 +66,7 @@ fn the_host_list_round_trips_with_every_status() {
                     transport: HostTransport::Local,
                     status: HostStatus::Ready,
                     icon: Some("laptop".into()),
+                    saved_icon: None,
                 },
                 GatewayHost {
                     id: "a".into(),
@@ -73,6 +74,7 @@ fn the_host_list_round_trips_with_every_status() {
                     transport: HostTransport::System,
                     status: HostStatus::Idle,
                     icon: None,
+                    saved_icon: None,
                 },
                 GatewayHost {
                     id: "b".into(),
@@ -80,6 +82,7 @@ fn the_host_list_round_trips_with_every_status() {
                     transport: HostTransport::System,
                     status: HostStatus::Connecting,
                     icon: None,
+                    saved_icon: None,
                 },
                 GatewayHost {
                     id: "c".into(),
@@ -87,6 +90,7 @@ fn the_host_list_round_trips_with_every_status() {
                     transport: HostTransport::System,
                     status: HostStatus::Restarting,
                     icon: None,
+                    saved_icon: None,
                 },
                 GatewayHost {
                     id: "d".into(),
@@ -97,8 +101,10 @@ fn the_host_list_round_trips_with_every_status() {
                         message: "Permission denied".into(),
                     },
                     icon: None,
+                    saved_icon: None,
                 },
             ],
+            pending_restart: None,
         },
         json!({
             "hosts": [
@@ -202,5 +208,57 @@ fn restart_params_round_trip_with_and_without_update() {
             update: Some(true),
         },
         json!({"id": "work", "update": true}),
+    );
+}
+
+#[test]
+fn a_saved_icon_and_a_pending_restart_round_trip() {
+    round_trip(
+        GatewayHosts {
+            hosts: vec![
+                GatewayHost {
+                    id: "local".into(),
+                    run: HostRun::Gateway,
+                    transport: HostTransport::Local,
+                    status: HostStatus::Ready,
+                    icon: Some("laptop".into()),
+                    saved_icon: Some("bug".into()),
+                },
+                GatewayHost {
+                    id: "a".into(),
+                    run: HostRun::User,
+                    transport: HostTransport::System,
+                    status: HostStatus::Ready,
+                    icon: Some("cpu".into()),
+                    saved_icon: Some(String::new()),
+                },
+            ],
+            pending_restart: Some(true),
+        },
+        json!({
+            "hosts": [
+                {"id": "local", "run": "gateway", "transport": "local", "status": {"state": "ready"}, "icon": "laptop", "savedIcon": "bug"},
+                {"id": "a", "run": "user", "transport": "system", "status": {"state": "ready"}, "icon": "cpu", "savedIcon": ""},
+            ],
+            "pendingRestart": true,
+        }),
+    );
+}
+
+#[test]
+fn set_icon_params_round_trip_with_and_without_an_icon() {
+    round_trip(
+        GatewayHostsSetIconParams {
+            id: "local".into(),
+            icon: Some("letter-k".into()),
+        },
+        json!({"id": "local", "icon": "letter-k"}),
+    );
+    round_trip(
+        GatewayHostsSetIconParams {
+            id: "local".into(),
+            icon: None,
+        },
+        json!({"id": "local"}),
     );
 }

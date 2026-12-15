@@ -63,6 +63,10 @@ crate::open_enum::deserialize_as_unknown!(GatewayMode, [OnDemand, Explicit]);
 #[serde(rename_all = "camelCase")]
 pub struct GatewayHosts {
     pub hosts: Vec<GatewayHost>,
+    /// The config file holds changes the running gateway doesn't use yet. Absent from gateways
+    /// that can't save changes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pending_restart: Option<bool>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -76,6 +80,9 @@ pub struct GatewayHost {
     /// The icon the host's config names for it; clients pick a default when absent.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
+    /// The icon saved to the config file, while it differs from `icon`; `""` when it was removed.
+    #[serde(default, rename = "savedIcon", skip_serializing_if = "Option::is_none")]
+    pub saved_icon: Option<String>,
 }
 
 /// Who starts the host's daemon.
@@ -176,6 +183,16 @@ pub struct GatewayHostsRestartParams {
     pub id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub update: Option<bool>,
+}
+
+/// `gateway.hosts.setIcon`: `None` removes the host's icon, leaving the client's default.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct GatewayHostsSetIconParams {
+    pub id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub icon: Option<String>,
 }
 
 /// WebSocket close codes on a host connection.
