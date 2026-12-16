@@ -35,6 +35,8 @@ pub mod method {
     pub const GATEWAY_HOSTS_CHANGED: &str = "gateway.hosts.changed";
     /// Resolves once the host is `ready` again; refused on user-run hosts.
     pub const GATEWAY_HOSTS_RESTART: &str = "gateway.hosts.restart";
+    /// Saves a host's icon to the gateway's config file; it takes effect when the gateway restarts.
+    pub const GATEWAY_HOSTS_SET_ICON: &str = "gateway.hosts.setIcon";
     /// Replies, then the gateway exits; refused by an explicit gateway.
     pub const GATEWAY_SHUTDOWN: &str = "gateway.shutdown";
     /// Replies once the sessions are saved or hung up, then the daemon exits.

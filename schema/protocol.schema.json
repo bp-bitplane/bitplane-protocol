@@ -915,6 +915,13 @@
         "run": {
           "$ref": "#/$defs/HostRun"
         },
+        "savedIcon": {
+          "description": "The icon saved to the config file, while it differs from `icon`; `\"\"` when it was removed.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "status": {
           "$ref": "#/$defs/HostStatus"
         },
@@ -938,6 +945,13 @@
             "$ref": "#/$defs/GatewayHost"
           },
           "type": "array"
+        },
+        "pendingRestart": {
+          "description": "The config file holds changes the running gateway doesn't use yet. Absent from gateways\nthat can't save changes.",
+          "type": [
+            "boolean",
+            "null"
+          ]
         }
       },
       "required": [
@@ -956,6 +970,24 @@
             "boolean",
             "null"
           ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "GatewayHostsSetIconParams": {
+      "description": "`gateway.hosts.setIcon`: `None` removes the host's icon, leaving the client's default.",
+      "properties": {
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
         }
       },
       "required": [

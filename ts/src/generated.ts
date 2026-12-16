@@ -487,6 +487,8 @@ export type GatewayHost_Deserialize = {
 	status: HostStatus,
 	/**  The icon the host's config names for it; clients pick a default when absent. */
 	icon?: string | null,
+	/**  The icon saved to the config file, while it differs from `icon`; `""` when it was removed. */
+	savedIcon?: string | null,
 };
 
 export type GatewayHost_Serialize = {
@@ -496,6 +498,8 @@ export type GatewayHost_Serialize = {
 	status: HostStatus,
 	/**  The icon the host's config names for it; clients pick a default when absent. */
 	icon?: string | null,
+	/**  The icon saved to the config file, while it differs from `icon`; `""` when it was removed. */
+	savedIcon?: string | null,
 };
 
 /**
@@ -528,12 +532,32 @@ export type GatewayHostsRestartParams_Serialize = {
 	update?: boolean | null,
 };
 
+/**  `gateway.hosts.setIcon`: `None` removes the host's icon, leaving the client's default. */
+export type GatewayHostsSetIconParams = GatewayHostsSetIconParams_Serialize | GatewayHostsSetIconParams_Deserialize;
+
+/**  `gateway.hosts.setIcon`: `None` removes the host's icon, leaving the client's default. */
+export type GatewayHostsSetIconParams_Deserialize = {
+	id: string,
+	icon?: string | null,
+};
+
+/**  `gateway.hosts.setIcon`: `None` removes the host's icon, leaving the client's default. */
+export type GatewayHostsSetIconParams_Serialize = {
+	id: string,
+	icon?: string | null,
+};
+
 /**
  *  The reply to `gateway.hosts.watch` and every `gateway.hosts.changed`:
  *  always the whole host list.
  */
 export type GatewayHosts_Deserialize = {
 	hosts: GatewayHost_Deserialize[],
+	/**
+	 *  The config file holds changes the running gateway doesn't use yet. Absent from gateways
+	 *  that can't save changes.
+	 */
+	pendingRestart?: boolean | null,
 };
 
 /**
@@ -542,6 +566,11 @@ export type GatewayHosts_Deserialize = {
  */
 export type GatewayHosts_Serialize = {
 	hosts: GatewayHost_Serialize[],
+	/**
+	 *  The config file holds changes the running gateway doesn't use yet. Absent from gateways
+	 *  that can't save changes.
+	 */
+	pendingRestart?: boolean | null,
 };
 
 /**  `instance` is random per gateway process. */
