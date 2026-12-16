@@ -21,6 +21,11 @@ pub struct Session {
     pub id: SessionId,
     /// Creation order on this host.
     pub seq: u32,
+    /// Unix milliseconds: when the session's agent last finished a turn, else when
+    /// the session was created. `0` from a daemon that predates it.
+    #[serde(default)]
+    #[cfg_attr(feature = "specta", specta(type = specta_typescript::Number))]
+    pub last_active_at: u64,
     /// The session root: the directory the shell starts in.
     pub root: String,
     /// Opaque to the daemon: stored, exported as `BITPLANE_PLANE_ID`, returned.

@@ -478,20 +478,31 @@ export type GatewayHelloResult = {
 	daemonVersion: string,
 };
 
-export type GatewayHost = {
+export type GatewayHost = GatewayHost_Serialize | GatewayHost_Deserialize;
+
+export type GatewayHost_Deserialize = {
 	id: string,
 	run: HostRun,
 	transport: HostTransport,
 	status: HostStatus,
+	/**  The icon the host's config names for it; clients pick a default when absent. */
+	icon?: string | null,
+};
+
+export type GatewayHost_Serialize = {
+	id: string,
+	run: HostRun,
+	transport: HostTransport,
+	status: HostStatus,
+	/**  The icon the host's config names for it; clients pick a default when absent. */
+	icon?: string | null,
 };
 
 /**
  *  The reply to `gateway.hosts.watch` and every `gateway.hosts.changed`:
  *  always the whole host list.
  */
-export type GatewayHosts = {
-	hosts: GatewayHost[],
-};
+export type GatewayHosts = GatewayHosts_Serialize | GatewayHosts_Deserialize;
 
 /**
  *  `gateway.hosts.restart`: gateway-run hosts only. `update` starts the
@@ -515,6 +526,22 @@ export type GatewayHostsRestartParams_Deserialize = {
 export type GatewayHostsRestartParams_Serialize = {
 	id: string,
 	update?: boolean | null,
+};
+
+/**
+ *  The reply to `gateway.hosts.watch` and every `gateway.hosts.changed`:
+ *  always the whole host list.
+ */
+export type GatewayHosts_Deserialize = {
+	hosts: GatewayHost_Deserialize[],
+};
+
+/**
+ *  The reply to `gateway.hosts.watch` and every `gateway.hosts.changed`:
+ *  always the whole host list.
+ */
+export type GatewayHosts_Serialize = {
+	hosts: GatewayHost_Serialize[],
 };
 
 /**  `instance` is random per gateway process. */
@@ -1341,6 +1368,11 @@ export type Session_Deserialize = {
 	id: string,
 	/**  Creation order on this host. */
 	seq: number,
+	/**
+	 *  Unix milliseconds: when the session's agent last finished a turn, else when
+	 *  the session was created. `0` from a daemon that predates it.
+	 */
+	lastActiveAt?: number,
 	/**  The session root: the directory the shell starts in. */
 	root: string,
 	/**  Opaque to the daemon: stored, exported as `BITPLANE_PLANE_ID`, returned. */
@@ -1371,6 +1403,11 @@ export type Session_Serialize = {
 	id: string,
 	/**  Creation order on this host. */
 	seq: number,
+	/**
+	 *  Unix milliseconds: when the session's agent last finished a turn, else when
+	 *  the session was created. `0` from a daemon that predates it.
+	 */
+	lastActiveAt: number,
 	/**  The session root: the directory the shell starts in. */
 	root: string,
 	/**  Opaque to the daemon: stored, exported as `BITPLANE_PLANE_ID`, returned. */
