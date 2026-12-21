@@ -15,7 +15,7 @@ const sidebars: SidebarsConfig = {
       type: "category",
       label: "Daemon modules",
       collapsed: false,
-      items: ["session"],
+      items: ["session", "job", "agent", "fs", "git", "plane", "settings"],
     },
     {
       type: "category",
