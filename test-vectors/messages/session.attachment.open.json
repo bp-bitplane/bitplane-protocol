@@ -1,0 +1,78 @@
+[
+  {
+    "title": "Attach",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "session.attachment.open",
+      "params": {
+        "session": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23",
+        "cols": 120,
+        "rows": 32
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "result": {
+        "attachment": 1,
+        "session": {
+          "id": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23",
+          "seq": 3,
+          "lastActiveAt": 1766300000000,
+          "root": "/home/ada/planes/login-fix/acme/api",
+          "plane": "login-fix",
+          "foreground": "zsh",
+          "status": {
+            "state": "running"
+          },
+          "rootGone": false,
+          "size": {
+            "cols": 120,
+            "rows": 32
+          },
+          "attachments": 2
+        }
+      }
+    }
+  },
+  {
+    "title": "Attach read-only, without setting the size",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "session.attachment.open",
+      "params": {
+        "session": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23",
+        "cols": 80,
+        "rows": 24,
+        "readOnly": true,
+        "ignoreSize": true
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "result": {
+        "attachment": 2,
+        "session": {
+          "id": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23",
+          "seq": 3,
+          "lastActiveAt": 1766300000000,
+          "root": "/home/ada/planes/login-fix/acme/api",
+          "plane": "login-fix",
+          "foreground": "zsh",
+          "status": {
+            "state": "running"
+          },
+          "rootGone": false,
+          "size": {
+            "cols": 120,
+            "rows": 32
+          },
+          "attachments": 3
+        }
+      }
+    }
+  }
+]

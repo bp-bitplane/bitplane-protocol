@@ -1,0 +1,12 @@
+[
+  {
+    "title": "An agent is forgotten",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "agent.removed",
+      "params": {
+        "agentSession": "a6b1e2c3-d4f5-4a6b-8c7d-9e0f1a2b3c4d"
+      }
+    }
+  }
+]

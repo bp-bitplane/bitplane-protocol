@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Change the shell and unset EDITOR",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "settings.set",
+      "params": {
+        "revision": "9c1f4e7a2b3d5c6e",
+        "ops": [
+          {
+            "op": "set",
+            "path": [
+              "terminal",
+              "shell"
+            ],
+            "value": "/bin/bash"
+          },
+          {
+            "op": "remove",
+            "path": [
+              "env",
+              "EDITOR"
+            ]
+          }
+        ]
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "result": {
+        "path": "/home/ada/.config/bitplane/sessiond/settings.toml",
+        "revision": "4b8e0d2f6a1c3e5d",
+        "file": {
+          "status": "ok",
+          "document": {
+            "terminal": {
+              "shell": "/bin/bash"
+            },
+            "env": {}
+          }
+        },
+        "loaded": {
+          "revision": "9c1f4e7a2b3d5c6e",
+          "status": "ok",
+          "warnings": []
+        },
+        "pendingRestart": true,
+        "effective": {
+          "env": {
+            "EDITOR": "nvim"
+          },
+          "agentClaudeEnv": {},
+          "claudeCommand": {
+            "path": "/home/ada/.local/bin/claude",
+            "source": "path"
+          },
+          "shell": {
+            "path": "/bin/zsh",
+            "source": "setting"
+          },
+          "capture": {
+            "enabled": true,
+            "timeoutSecs": 10,
+            "status": "ok"
+          }
+        },
+        "next": {
+          "env": {},
+          "agentClaudeEnv": {},
+          "claudeCommand": {
+            "path": "/home/ada/.local/bin/claude",
+            "source": "path"
+          },
+          "shell": {
+            "path": "/bin/bash",
+            "source": "setting"
+          },
+          "capture": {
+            "enabled": true,
+            "timeoutSecs": 10,
+            "status": "ok"
+          },
+          "warnings": []
+        }
+      }
+    }
+  },
+  {
+    "title": "The file changed since it was read",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "settings.set",
+      "params": {
+        "revision": "9c1f4e7a2b3d5c6e",
+        "ops": [
+          {
+            "op": "set",
+            "path": [
+              "capture",
+              "timeout_secs"
+            ],
+            "value": 20
+          }
+        ]
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "error": {
+        "code": -32000,
+        "message": "/home/ada/.config/bitplane/sessiond/settings.toml changed since it was read; read it again",
+        "data": {
+          "code": "SETTINGS_CHANGED"
+        }
+      }
+    }
+  }
+]

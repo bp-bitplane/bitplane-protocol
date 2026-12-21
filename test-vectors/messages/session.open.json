@@ -1,0 +1,134 @@
+[
+  {
+    "title": "Open a terminal",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "session.open",
+      "params": {
+        "root": "/home/ada/planes/login-fix/acme/api",
+        "plane": "login-fix",
+        "env": {
+          "RUST_LOG": "debug"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "result": {
+        "session": {
+          "id": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23",
+          "seq": 3,
+          "lastActiveAt": 1766300000000,
+          "root": "/home/ada/planes/login-fix/acme/api",
+          "plane": "login-fix",
+          "foreground": "zsh",
+          "status": {
+            "state": "running"
+          },
+          "rootGone": false,
+          "size": {
+            "cols": 120,
+            "rows": 32
+          },
+          "attachments": 0
+        }
+      }
+    }
+  },
+  {
+    "title": "Resume an agent session in an agent terminal",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "session.open",
+      "params": {
+        "root": "/home/ada/planes/login-fix/acme/api",
+        "name": "claude",
+        "agent": {
+          "kind": "claude",
+          "resume": "a6b1e2c3-d4f5-4a6b-8c7d-9e0f1a2b3c4d",
+          "cwd": "/home/ada/planes/login-fix/acme/api"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "result": {
+        "session": {
+          "id": "0b8d7c34-91e2-4f5a-8c6b-2e3f4a5b6c7d",
+          "seq": 4,
+          "lastActiveAt": 1766300000000,
+          "root": "/home/ada/planes/login-fix/acme/api",
+          "plane": "login-fix",
+          "status": {
+            "state": "running"
+          },
+          "rootGone": false,
+          "size": {
+            "cols": 120,
+            "rows": 32
+          },
+          "attachments": 0,
+          "name": "claude",
+          "agent": {
+            "kind": "claude"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "The root does not exist",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "session.open",
+      "params": {
+        "root": "/home/ada/gone"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "error": {
+        "code": -32000,
+        "message": "/home/ada/gone is not a directory",
+        "data": {
+          "code": "NOT_FOUND"
+        }
+      }
+    }
+  },
+  {
+    "title": "The agent session is live elsewhere",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "session.open",
+      "params": {
+        "root": "/home/ada/planes/login-fix/acme/api",
+        "agent": {
+          "kind": "claude",
+          "resume": "a6b1e2c3-d4f5-4a6b-8c7d-9e0f1a2b3c4d"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "error": {
+        "code": -32000,
+        "message": "agent session a6b1e2c3-d4f5-4a6b-8c7d-9e0f1a2b3c4d is live in session 0b8d7c34-91e2-4f5a-8c6b-2e3f4a5b6c7d",
+        "data": {
+          "code": "AGENT_LIVE",
+          "detail": {
+            "session": "0b8d7c34-91e2-4f5a-8c6b-2e3f4a5b6c7d"
+          }
+        }
+      }
+    }
+  }
+]

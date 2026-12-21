@@ -1,0 +1,23 @@
+[
+  {
+    "title": "A watched folder changed",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "fs.changed",
+      "params": {
+        "path": "/home/ada/planes/login-fix/acme/api/src"
+      }
+    }
+  },
+  {
+    "title": "A watched folder is gone",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "fs.changed",
+      "params": {
+        "path": "/home/ada/planes/login-fix/acme/api/src",
+        "gone": true
+      }
+    }
+  }
+]

@@ -11,6 +11,7 @@ pub struct GitStatusParams {
     pub paths: Vec<String>,
 }
 
+/// The reply to `git.status`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -36,6 +37,7 @@ pub struct GitRepo {
     pub error: Option<String>,
 }
 
+/// A repo's branch, upstream and working-tree changes.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -50,6 +52,7 @@ pub struct GitStatus {
     pub untracked: Vec<String>,
 }
 
+/// What `HEAD` points at.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -66,6 +69,7 @@ pub enum GitHead {
     Unknown,
 }
 
+/// Commits on `HEAD` the upstream lacks (`ahead`), and the reverse (`behind`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -74,6 +78,7 @@ pub struct GitTracking {
     pub behind: u32,
 }
 
+/// One changed path, staged or unstaged.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -86,6 +91,7 @@ pub struct GitChange {
     pub from: Option<String>,
 }
 
+/// How a path changed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -131,6 +137,7 @@ pub struct GitShowParams {
     pub max_bytes: Option<u64>,
 }
 
+/// Where `git.show` reads a blob: the `HEAD` commit or the index.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

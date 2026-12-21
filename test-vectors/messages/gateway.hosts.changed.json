@@ -1,0 +1,33 @@
+[
+  {
+    "title": "A host restarts",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "gateway.hosts.changed",
+      "params": {
+        "hosts": [
+          {
+            "id": "local",
+            "run": "gateway",
+            "transport": "local",
+            "status": {
+              "state": "restarting"
+            }
+          },
+          {
+            "id": "buildbox",
+            "run": "user",
+            "transport": "system",
+            "icon": "server",
+            "status": {
+              "state": "error",
+              "phase": "ssh",
+              "message": "ssh: connect to host buildbox port 22: Connection refused"
+            }
+          }
+        ],
+        "pendingRestart": false
+      }
+    }
+  }
+]

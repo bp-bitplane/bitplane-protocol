@@ -1,0 +1,40 @@
+[
+  {
+    "title": "Read a file",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 44,
+      "method": "fs.read",
+      "params": {
+        "path": "/home/ada/planes/login-fix/acme/api/Cargo.toml"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 44,
+      "result": {
+        "size": 58,
+        "data": "W3BhY2thZ2VdCm5hbWUgPSAiYXBpIgp2ZXJzaW9uID0gIjAuMS4wIgplZGl0aW9uID0gIjIwMjQiCg=="
+      }
+    }
+  },
+  {
+    "title": "Past maxBytes: the size only",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 45,
+      "method": "fs.read",
+      "params": {
+        "path": "/home/ada/planes/login-fix/acme/api/target/debug/api",
+        "maxBytes": 1048576
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 45,
+      "result": {
+        "size": 48213504
+      }
+    }
+  }
+]

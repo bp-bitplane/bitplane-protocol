@@ -1,0 +1,15 @@
+[
+  {
+    "title": "Re-run bp list",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 53,
+      "method": "plane.refresh"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 53,
+      "result": {}
+    }
+  }
+]

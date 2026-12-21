@@ -1,0 +1,57 @@
+[
+  {
+    "title": "A repo and a path that is not one",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 48,
+      "method": "git.status",
+      "params": {
+        "paths": [
+          "/home/ada/planes/login-fix/acme/api",
+          "/home/ada/notes"
+        ]
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 48,
+      "result": {
+        "repos": [
+          {
+            "path": "/home/ada/planes/login-fix/acme/api",
+            "status": {
+              "head": {
+                "kind": "branch",
+                "name": "alfonz/login-fix"
+              },
+              "tracking": {
+                "ahead": 2,
+                "behind": 0
+              },
+              "staged": [
+                {
+                  "path": "src/login.rs",
+                  "kind": "renamed",
+                  "from": "src/signin.rs"
+                }
+              ],
+              "unstaged": [
+                {
+                  "path": "src/auth.rs",
+                  "kind": "modified"
+                }
+              ],
+              "untracked": [
+                "notes.md"
+              ]
+            }
+          },
+          {
+            "path": "/home/ada/notes",
+            "gone": true
+          }
+        ]
+      }
+    }
+  }
+]

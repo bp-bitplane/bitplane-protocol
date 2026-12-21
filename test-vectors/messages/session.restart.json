@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Restart an exited shell",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "session.restart",
+      "params": {
+        "session": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "result": {
+        "session": {
+          "id": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23",
+          "seq": 3,
+          "lastActiveAt": 1766300000000,
+          "root": "/home/ada/planes/login-fix/acme/api",
+          "plane": "login-fix",
+          "foreground": "zsh",
+          "status": {
+            "state": "running"
+          },
+          "rootGone": false,
+          "size": {
+            "cols": 120,
+            "rows": 32
+          },
+          "attachments": 1
+        }
+      }
+    }
+  },
+  {
+    "title": "The root is gone",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "session.restart",
+      "params": {
+        "session": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "error": {
+        "code": -32000,
+        "message": "/home/ada/planes/login-fix/acme/api no longer exists; close the session instead",
+        "data": {
+          "code": "ROOT_GONE"
+        }
+      }
+    }
+  }
+]

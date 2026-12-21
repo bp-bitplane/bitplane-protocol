@@ -1,0 +1,66 @@
+[
+  {
+    "title": "List a folder",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 42,
+      "method": "fs.list",
+      "params": {
+        "path": "/home/ada/planes/login-fix/acme/api"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 42,
+      "result": {
+        "entries": [
+          {
+            "name": ".git",
+            "kind": "directory",
+            "ignored": true
+          },
+          {
+            "name": "Cargo.toml",
+            "kind": "file",
+            "ignored": false
+          },
+          {
+            "name": "src",
+            "kind": "directory",
+            "ignored": false
+          },
+          {
+            "name": "target",
+            "kind": "directory",
+            "ignored": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "Missing path",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 43,
+      "method": "fs.list",
+      "params": {
+        "path": "/home/ada/gone"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 43,
+      "error": {
+        "code": -32000,
+        "message": "/home/ada/gone does not exist",
+        "data": {
+          "code": "NOT_FOUND",
+          "detail": {
+            "path": "/home/ada/gone"
+          }
+        }
+      }
+    }
+  }
+]

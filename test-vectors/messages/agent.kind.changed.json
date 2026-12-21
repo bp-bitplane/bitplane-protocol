@@ -1,0 +1,13 @@
+[
+  {
+    "title": "A kind became available",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "agent.kind.changed",
+      "params": {
+        "kind": "codex",
+        "available": true
+      }
+    }
+  }
+]

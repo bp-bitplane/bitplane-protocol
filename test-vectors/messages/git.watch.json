@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Watch a repo",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 51,
+      "method": "git.watch",
+      "params": {
+        "paths": [
+          "/home/ada/planes/login-fix/acme/api"
+        ]
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 51,
+      "result": {}
+    }
+  }
+]

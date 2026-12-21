@@ -1,0 +1,12 @@
+[
+  {
+    "title": "A job is dismissed",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "job.removed",
+      "params": {
+        "job": "0193e4b2-7c1a-7d3e-9f40-6a5b4c3d2e1f"
+      }
+    }
+  }
+]

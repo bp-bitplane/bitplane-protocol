@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Set an icon",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "gateway.hosts.setIcon",
+      "params": {
+        "id": "buildbox",
+        "icon": "rocket"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "result": {}
+    }
+  },
+  {
+    "title": "Remove the icon",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "gateway.hosts.setIcon",
+      "params": {
+        "id": "buildbox"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "result": {}
+    }
+  }
+]

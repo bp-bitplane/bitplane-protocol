@@ -13,6 +13,7 @@ pub struct RpcError {
     pub data: Option<ErrorData>,
 }
 
+/// The protocol part of an [`RpcError`]: which error it is, and its own detail.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -23,6 +24,7 @@ pub struct ErrorData {
     pub detail: Option<Value>,
 }
 
+/// A protocol error's name, in `data.code`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -34,7 +36,10 @@ pub enum ErrorCode {
     HelloRepeated,
     /// No protocol version both ends speak; `detail` carries the daemon's range.
     VersionMismatch,
+    /// The method's module is not available on this host; the message carries
+    /// the capability's `reason`.
     ModuleUnavailable,
+    /// No such session on this host.
     UnknownSession,
     /// No such attachment on this connection.
     UnknownAttachment,

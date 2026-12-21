@@ -1,0 +1,41 @@
+[
+  {
+    "title": "One agent waiting for permission",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 41,
+      "method": "agent.list"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 41,
+      "result": {
+        "kinds": [
+          {
+            "kind": "claude",
+            "available": true
+          },
+          {
+            "kind": "codex",
+            "available": false,
+            "error": "codex was not found on PATH"
+          }
+        ],
+        "agents": [
+          {
+            "kind": "claude",
+            "agentSession": "a6b1e2c3-d4f5-4a6b-8c7d-9e0f1a2b3c4d",
+            "session": "0b8d7c34-91e2-4f5a-8c6b-2e3f4a5b6c7d",
+            "cwd": "/home/ada/planes/login-fix/acme/api",
+            "name": "fix the login redirect",
+            "state": {
+              "kind": "waiting",
+              "reason": "permission"
+            },
+            "tracking": "hooks"
+          }
+        ]
+      }
+    }
+  }
+]

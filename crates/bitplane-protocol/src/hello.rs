@@ -16,6 +16,7 @@ pub struct HelloParams {
     pub client: ClientInfo,
 }
 
+/// The client's name and version, for display and for jobs' `startedBy`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

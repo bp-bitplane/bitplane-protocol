@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Acknowledge 64 KiB drawn",
+    "notification": {
+      "jsonrpc": "2.0",
+      "method": "session.attachment.ack",
+      "params": {
+        "attachment": 1,
+        "bytes": 65536
+      }
+    }
+  }
+]

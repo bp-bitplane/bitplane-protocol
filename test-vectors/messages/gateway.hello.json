@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Open a gateway connection",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "gateway.hello",
+      "params": {
+        "protocolVersion": 1,
+        "minProtocolVersion": 1,
+        "client": {
+          "name": "bitplane-cc",
+          "version": "0.9.0"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "protocolVersion": 1,
+        "gateway": {
+          "name": "bitplane-gateway",
+          "version": "0.6.0",
+          "instance": "7d2e9a1c5b3f4e60",
+          "mode": "onDemand"
+        },
+        "daemonVersion": "0.12.0"
+      }
+    }
+  }
+]
