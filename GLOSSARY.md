@@ -59,7 +59,7 @@ A daemon restart that starts a newer daemon version, which takes over the old in
 _Avoid_: Upgrade, auto-update
 
 **Module**:
-A part of the daemon that owns one namespace of protocol methods and events, such as `session` or `agent`; a host may lack one, and the client is told at hello. The root module owns the methods with no namespace.
+A part of the daemon that owns one namespace of protocol methods and events, such as `session` or `agent`; a host may lack one, and the client is told at hello. The root module owns `hello`, `daemon.shutdown`, `settings.*` and `job.*`, and every host has it.
 _Avoid_: Plugin, service, component
 
 **Session**:
