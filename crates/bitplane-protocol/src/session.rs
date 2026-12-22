@@ -13,6 +13,7 @@ pub type SessionId = String;
 /// Unique on its connection; SNAPSHOT, OUTPUT and INPUT frames carry it.
 pub type AttachmentId = u32;
 
+/// One process on the host with its own PTY, outliving every client.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -49,11 +50,13 @@ pub struct Session {
     /// `session.restart` gets `ROOT_GONE` until it is back.
     #[serde(default)]
     pub root_gone: bool,
+    /// The PTY size, set by the latest active attachment.
     pub size: Size,
     /// How many attachments the session has, across all clients.
     pub attachments: u32,
 }
 
+/// Whether the session's process runs.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -77,6 +80,7 @@ crate::open_enum::deserialize_tagged_as_unknown!(
     [Running, Exited { code: i32 }, SpawnFailed { error: String }]
 );
 
+/// A terminal size in character cells.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -94,8 +98,8 @@ pub struct SessionAgent {
 }
 
 /// `session.open`: `root` must be an existing directory. `env` is set on top
-/// of the daemon's login-shell environment. Without `agent` the session is a
-/// regular terminal running the login shell; with it, an agent terminal.
+/// of the daemon's login-shell environment. Without `agent` the session runs
+/// the login shell; with it, it is an agent terminal.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -136,6 +140,7 @@ pub struct SessionResult {
     pub session: Session,
 }
 
+/// The reply to `session.list`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -182,6 +187,7 @@ pub struct SessionBusyResult {
 #[serde(rename_all = "camelCase")]
 pub struct AttachmentOpenParams {
     pub session: SessionId,
+    /// The size this attachment draws at.
     pub cols: u16,
     pub rows: u16,
     /// Its INPUT gets `READ_ONLY` instead of reaching the shell.
@@ -192,6 +198,7 @@ pub struct AttachmentOpenParams {
     pub ignore_size: bool,
 }
 
+/// The reply to `session.attachment.open`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -200,6 +207,7 @@ pub struct AttachmentOpenResult {
     pub session: Session,
 }
 
+/// `session.attachment.resize`: the size this attachment draws at.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

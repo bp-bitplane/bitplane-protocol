@@ -1,0 +1,31 @@
+[
+  {
+    "title": "Stop an on-demand gateway",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "gateway.shutdown"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "result": {}
+    }
+  },
+  {
+    "title": "An explicit gateway refuses",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "gateway.shutdown"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "error": {
+        "code": -32000,
+        "message": "This gateway was started by its user and runs until they stop it"
+      }
+    }
+  }
+]

@@ -11,6 +11,7 @@ pub type AgentSessionId = String;
 /// An agent kind, such as `claude`; open, so a newer daemon's kinds pass through.
 pub type AgentKind = String;
 
+/// A coding agent session the daemon tracks, live or resumable.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -43,6 +44,7 @@ pub struct AgentError {
     pub message: Option<String>,
 }
 
+/// What the agent is doing, from its hooks or polling.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -75,6 +77,7 @@ crate::open_enum::deserialize_tagged_as_unknown!(
     ]
 );
 
+/// What a `waiting` agent needs from the user.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -104,6 +107,7 @@ pub enum Tracking {
 
 crate::open_enum::deserialize_as_unknown!(Tracking, [Hooks, Poll]);
 
+/// The reply to `agent.list`: every agent kind with its availability, and every agent.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

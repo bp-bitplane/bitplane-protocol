@@ -1,0 +1,39 @@
+[
+  {
+    "title": "A program runs in the foreground",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "session.busy",
+      "params": {
+        "session": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "result": {
+        "busy": true,
+        "processName": "vim"
+      }
+    }
+  },
+  {
+    "title": "The shell is idle",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "session.busy",
+      "params": {
+        "session": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "result": {
+        "busy": false
+      }
+    }
+  }
+]

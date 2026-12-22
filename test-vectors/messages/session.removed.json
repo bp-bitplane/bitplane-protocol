@@ -1,0 +1,12 @@
+[
+  {
+    "title": "A session was closed",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "session.removed",
+      "params": {
+        "session": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23"
+      }
+    }
+  }
+]

@@ -40,6 +40,7 @@ pub struct GatewayInfo {
     pub mode: GatewayMode,
 }
 
+/// Who started the gateway, which decides when it exits.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -69,6 +70,7 @@ pub struct GatewayHosts {
     pub pending_restart: Option<bool>,
 }
 
+/// One host the gateway relays to, at `/ws/hosts/<id>`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -117,6 +119,7 @@ pub enum HostTransport {
 
 crate::open_enum::deserialize_as_unknown!(HostTransport, [Local, System]);
 
+/// The gateway's link to the host's daemon.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -153,6 +156,7 @@ crate::open_enum::deserialize_tagged_as_unknown!(
     ]
 );
 
+/// Where reaching the host failed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

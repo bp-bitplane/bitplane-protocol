@@ -1,0 +1,78 @@
+[
+  {
+    "title": "bp list answered",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "plane.changed",
+      "params": {
+        "planesDir": "/home/ada/planes",
+        "planesDirExists": true,
+        "refreshedAt": 1766300000000,
+        "planes": [
+          {
+            "id": "login-fix",
+            "root": "/home/ada/planes/login-fix",
+            "kind": "plane",
+            "members": [
+              {
+                "member": "@acme/api",
+                "path": "/home/ada/planes/login-fix/acme/api"
+              }
+            ],
+            "findings": []
+          },
+          {
+            "id": "scratch",
+            "root": "/home/ada/planes/scratch",
+            "kind": "draft",
+            "members": [],
+            "findings": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "title": "bp list failed",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "plane.changed",
+      "params": {
+        "planesDir": "/home/ada/planes",
+        "planesDirExists": true,
+        "refreshedAt": 1766300000000,
+        "planes": [
+          {
+            "id": "login-fix",
+            "root": "/home/ada/planes/login-fix",
+            "kind": "plane",
+            "members": [
+              {
+                "member": "@acme/api",
+                "path": "/home/ada/planes/login-fix/acme/api"
+              }
+            ],
+            "findings": []
+          },
+          {
+            "id": "scratch",
+            "root": "/home/ada/planes/scratch",
+            "kind": "draft",
+            "members": [],
+            "findings": []
+          }
+        ],
+        "listError": {
+          "message": "bp exited with status 1",
+          "envelope": {
+            "error": "config_invalid",
+            "code": 2,
+            "message": "config.toml did not parse",
+            "problems": [],
+            "remedy": "Fix ~/.config/bitplane/config.toml."
+          }
+        }
+      }
+    }
+  }
+]

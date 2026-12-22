@@ -1,0 +1,55 @@
+[
+  {
+    "title": "A program set the title",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "session.changed",
+      "params": {
+        "session": {
+          "id": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23",
+          "seq": 3,
+          "lastActiveAt": 1766300000000,
+          "root": "/home/ada/planes/login-fix/acme/api",
+          "plane": "login-fix",
+          "foreground": "vim",
+          "status": {
+            "state": "running"
+          },
+          "rootGone": false,
+          "size": {
+            "cols": 120,
+            "rows": 32
+          },
+          "attachments": 1,
+          "title": "vim src/auth.rs"
+        }
+      }
+    }
+  },
+  {
+    "title": "The shell exited",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "session.changed",
+      "params": {
+        "session": {
+          "id": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23",
+          "seq": 3,
+          "lastActiveAt": 1766300000000,
+          "root": "/home/ada/planes/login-fix/acme/api",
+          "plane": "login-fix",
+          "status": {
+            "state": "exited",
+            "code": 0
+          },
+          "rootGone": false,
+          "size": {
+            "cols": 120,
+            "rows": 32
+          },
+          "attachments": 1
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Watch two folders",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 46,
+      "method": "fs.watch",
+      "params": {
+        "paths": [
+          "/home/ada/planes/login-fix/acme/api",
+          "/home/ada/planes/login-fix/acme/api/src"
+        ]
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 46,
+      "result": {}
+    }
+  },
+  {
+    "title": "Stop watching",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 47,
+      "method": "fs.watch",
+      "params": {
+        "paths": []
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 47,
+      "result": {}
+    }
+  }
+]

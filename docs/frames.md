@@ -20,7 +20,7 @@ A frame is one kind byte followed by a body. All integers are unsigned and **big
 
 ## Transports
 
-- **Stream** (Unix socket, stdio, SSH subsystem): every frame, JSON included, is wrapped in an **envelope**, `u32 length · frame`. `length` counts the kind byte and the body, not itself.
+- **Stream** (stdio, or a remote command over SSH): every frame, JSON included, is wrapped in an **envelope**, `u32 length · frame`. `length` counts the kind byte and the body, not itself.
 - **WebSocket**: JSON-RPC travels as text messages, and every other frame as one binary message holding the bare frame (`u8 kind · body`).
 
 ## Errors

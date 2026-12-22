@@ -40,6 +40,7 @@ pub struct SettingsFile {
     pub document: Option<Value>,
 }
 
+/// The file as this daemon instance loaded it at startup.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -115,6 +116,7 @@ impl<'de> Deserialize<'de> for FileStatus {
     }
 }
 
+/// Settings with defaults applied and `${VAR}` expanded.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -128,6 +130,7 @@ pub struct Resolved {
     pub capture: Capture,
 }
 
+/// What the next daemon start would run, and the file's warnings.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -154,6 +157,7 @@ pub struct ClaudeCommand {
     pub source: ClaudeCommandSource,
 }
 
+/// Where the `claude` command came from.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -168,6 +172,7 @@ pub enum ClaudeCommandSource {
 
 crate::open_enum::deserialize_as_unknown!(ClaudeCommandSource, [Setting, Path]);
 
+/// The login shell a session runs unless it is an agent terminal.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -176,6 +181,7 @@ pub struct Shell {
     pub source: ShellSource,
 }
 
+/// Where the shell came from.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -190,6 +196,7 @@ pub enum ShellSource {
 
 crate::open_enum::deserialize_as_unknown!(ShellSource, [Setting, Fallback]);
 
+/// Capturing the login shell's environment, the base layer of every session's environment.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -245,6 +252,7 @@ pub struct SettingsWarning {
     pub message: String,
 }
 
+/// What is wrong with a settings entry.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -292,6 +300,7 @@ pub struct SettingsSetParams {
     pub ops: Vec<SettingsOp>,
 }
 
+/// One edit; `path` is the TOML key path, such as `["terminal", "shell"]`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

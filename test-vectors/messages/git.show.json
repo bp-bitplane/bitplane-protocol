@@ -1,0 +1,51 @@
+[
+  {
+    "title": "A file at HEAD",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 49,
+      "method": "git.show",
+      "params": {
+        "repo": "/home/ada/planes/login-fix/acme/api",
+        "path": "Cargo.toml",
+        "rev": "head"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 49,
+      "result": {
+        "size": 58,
+        "data": "W3BhY2thZ2VdCm5hbWUgPSAiYXBpIgp2ZXJzaW9uID0gIjAuMS4wIgplZGl0aW9uID0gIjIwMjQiCg=="
+      }
+    }
+  },
+  {
+    "title": "Not in the index",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 50,
+      "method": "git.show",
+      "params": {
+        "repo": "/home/ada/planes/login-fix/acme/api",
+        "path": "notes.md",
+        "rev": "index"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 50,
+      "error": {
+        "code": -32000,
+        "message": "notes.md is not in /home/ada/planes/login-fix/acme/api at :notes.md",
+        "data": {
+          "code": "NOT_FOUND",
+          "detail": {
+            "repo": "/home/ada/planes/login-fix/acme/api",
+            "path": "notes.md"
+          }
+        }
+      }
+    }
+  }
+]

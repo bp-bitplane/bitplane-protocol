@@ -1,0 +1,55 @@
+[
+  {
+    "title": "Two sessions",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "session.list"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "result": {
+        "sessions": [
+          {
+            "id": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23",
+            "seq": 3,
+            "lastActiveAt": 1766300000000,
+            "root": "/home/ada/planes/login-fix/acme/api",
+            "plane": "login-fix",
+            "foreground": "zsh",
+            "status": {
+              "state": "running"
+            },
+            "rootGone": false,
+            "size": {
+              "cols": 120,
+              "rows": 32
+            },
+            "attachments": 1
+          },
+          {
+            "id": "0b8d7c34-91e2-4f5a-8c6b-2e3f4a5b6c7d",
+            "seq": 4,
+            "lastActiveAt": 1766300000000,
+            "root": "/home/ada/planes/login-fix/acme/api",
+            "plane": "login-fix",
+            "status": {
+              "state": "running"
+            },
+            "rootGone": false,
+            "size": {
+              "cols": 120,
+              "rows": 32
+            },
+            "attachments": 0,
+            "name": "claude",
+            "agent": {
+              "kind": "claude"
+            }
+          }
+        ]
+      }
+    }
+  }
+]

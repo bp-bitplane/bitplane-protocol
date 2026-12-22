@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Two projects",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 54,
+      "method": "plane.projects"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 54,
+      "result": {
+        "projects": [
+          {
+            "name": "acme/api",
+            "sourceRepoPresent": true
+          },
+          {
+            "name": "acme/web",
+            "sourceRepoPresent": false
+          }
+        ]
+      }
+    }
+  }
+]

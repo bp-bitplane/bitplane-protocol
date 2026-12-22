@@ -1,0 +1,59 @@
+[
+  {
+    "title": "A job succeeds",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "job.changed",
+      "params": {
+        "job": {
+          "id": "0193e4b2-7c1a-7d3e-9f40-6a5b4c3d2e1f",
+          "kind": "plane.create",
+          "status": {
+            "state": "succeeded"
+          },
+          "startedBy": {
+            "name": "bitplane-cc",
+            "version": "0.9.0"
+          },
+          "startedAt": 1766300000000,
+          "detail": {
+            "plane": "login-fix",
+            "root": "/home/ada/planes/login-fix",
+            "response": {
+              "action": "plane_create",
+              "id": "login-fix"
+            }
+          },
+          "phase": "runningScripts",
+          "finishedAt": 1766300042000
+        }
+      }
+    }
+  },
+  {
+    "title": "bp could not be run",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "job.changed",
+      "params": {
+        "job": {
+          "id": "0193e4b2-7c1a-7d3e-9f40-6a5b4c3d2e1f",
+          "kind": "plane.create",
+          "status": {
+            "state": "failed",
+            "reason": "daemon restarted"
+          },
+          "startedBy": {
+            "name": "bitplane-cc",
+            "version": "0.9.0"
+          },
+          "startedAt": 1766300000000,
+          "detail": {
+            "plane": "login-fix"
+          },
+          "finishedAt": 1766300005000
+        }
+      }
+    }
+  }
+]

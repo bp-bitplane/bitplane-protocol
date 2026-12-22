@@ -36,6 +36,7 @@ pub struct Job {
     pub detail: Value,
 }
 
+/// What work a job does; modules contribute kinds.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

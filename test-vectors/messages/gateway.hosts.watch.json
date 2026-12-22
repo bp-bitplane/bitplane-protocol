@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Watch the host list",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "gateway.hosts.watch"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+        "hosts": [
+          {
+            "id": "local",
+            "run": "gateway",
+            "transport": "local",
+            "status": {
+              "state": "ready"
+            }
+          },
+          {
+            "id": "buildbox",
+            "run": "user",
+            "transport": "system",
+            "icon": "server",
+            "status": {
+              "state": "error",
+              "phase": "ssh",
+              "message": "ssh: connect to host buildbox port 22: Connection refused"
+            }
+          }
+        ],
+        "pendingRestart": false
+      }
+    }
+  }
+]

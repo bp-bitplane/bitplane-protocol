@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Start building a plane",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 57,
+      "method": "plane.create",
+      "params": {
+        "args": {
+          "id": "login-fix",
+          "members": [
+            "@acme/api"
+          ],
+          "branch": "alfonz/login-fix",
+          "here": null,
+          "intent": "resolve",
+          "fetch": true,
+          "run_scripts": true
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 57,
+      "result": {
+        "job": "0193e4b2-7c1a-7d3e-9f40-6a5b4c3d2e1f"
+      }
+    }
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "title": "Watch one job's log",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "job.watch",
+      "params": {
+        "jobs": [
+          "0193e4b2-7c1a-7d3e-9f40-6a5b4c3d2e1f"
+        ]
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "result": {}
+    }
+  },
+  {
+    "title": "Stop watching",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "job.watch",
+      "params": {
+        "jobs": []
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "result": {}
+    }
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "title": "One running job",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "job.list"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "result": {
+        "jobs": [
+          {
+            "id": "0193e4b2-7c1a-7d3e-9f40-6a5b4c3d2e1f",
+            "kind": "plane.create",
+            "status": {
+              "state": "running"
+            },
+            "startedBy": {
+              "name": "bitplane-cc",
+              "version": "0.9.0"
+            },
+            "startedAt": 1766300000000,
+            "detail": {
+              "plane": "login-fix"
+            },
+            "phase": "addingWorktrees"
+          }
+        ]
+      }
+    }
+  }
+]

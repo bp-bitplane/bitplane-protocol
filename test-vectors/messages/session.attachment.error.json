@@ -1,0 +1,14 @@
+[
+  {
+    "title": "INPUT on a read-only attachment",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "session.attachment.error",
+      "params": {
+        "attachment": 2,
+        "code": "READ_ONLY",
+        "message": "the attachment is read-only"
+      }
+    }
+  }
+]

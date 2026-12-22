@@ -1,0 +1,646 @@
+{
+  "methods": [
+    {
+      "direction": "request",
+      "doc": "The first request on a daemon connection: negotiates the protocol\nversion and returns the daemon's capabilities.",
+      "endpoint": "daemon",
+      "errors": [
+        "HELLO_REPEATED",
+        "VERSION_MISMATCH"
+      ],
+      "name": "hello",
+      "params": {
+        "$ref": "#/$defs/HelloParams"
+      },
+      "result": {
+        "$ref": "#/$defs/HelloResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Gateway connection only; must be its first request.",
+      "endpoint": "gateway",
+      "errors": [
+        "HELLO_REPEATED",
+        "VERSION_MISMATCH"
+      ],
+      "name": "gateway.hello",
+      "params": {
+        "$ref": "#/$defs/GatewayHelloParams"
+      },
+      "result": {
+        "$ref": "#/$defs/GatewayHelloResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Answers with the host list, then sends `gateway.hosts.changed`.",
+      "endpoint": "gateway",
+      "errors": [],
+      "name": "gateway.hosts.watch",
+      "params": null,
+      "result": {
+        "$ref": "#/$defs/GatewayHosts"
+      }
+    },
+    {
+      "direction": "event",
+      "doc": "The whole host list.",
+      "endpoint": "gateway",
+      "errors": [],
+      "name": "gateway.hosts.changed",
+      "params": {
+        "$ref": "#/$defs/GatewayHosts"
+      },
+      "result": null
+    },
+    {
+      "direction": "request",
+      "doc": "Resolves once the host is `ready` again; refused on user-run hosts.",
+      "endpoint": "gateway",
+      "errors": [
+        "NOT_FOUND"
+      ],
+      "name": "gateway.hosts.restart",
+      "params": {
+        "$ref": "#/$defs/GatewayHostsRestartParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Saves a host's icon to the gateway's config file; it takes effect when the gateway restarts.",
+      "endpoint": "gateway",
+      "errors": [
+        "NOT_FOUND"
+      ],
+      "name": "gateway.hosts.setIcon",
+      "params": {
+        "$ref": "#/$defs/GatewayHostsSetIconParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Replies, then the gateway exits; refused by an explicit gateway.",
+      "endpoint": "gateway",
+      "errors": [],
+      "name": "gateway.shutdown",
+      "params": null,
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Replies once the sessions are saved or hung up, then the daemon exits.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "daemon.shutdown",
+      "params": {
+        "$ref": "#/$defs/DaemonShutdownParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "The host's sessiond settings file.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "settings.get",
+      "params": null,
+      "result": {
+        "$ref": "#/$defs/Settings"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Patches the host's sessiond settings file.",
+      "endpoint": "daemon",
+      "errors": [
+        "SETTINGS_CHANGED",
+        "SETTINGS_INVALID"
+      ],
+      "name": "settings.set",
+      "params": {
+        "$ref": "#/$defs/SettingsSetParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Settings"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Running jobs and finished ones not yet dismissed.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "job.list",
+      "params": null,
+      "result": {
+        "$ref": "#/$defs/JobListResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Replaces this connection's log scope.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "job.watch",
+      "params": {
+        "$ref": "#/$defs/JobWatchParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Interrupts the work; its final status arrives as `job.changed`.",
+      "endpoint": "daemon",
+      "errors": [
+        "UNKNOWN_JOB",
+        "JOB_FINISHED"
+      ],
+      "name": "job.cancel",
+      "params": {
+        "$ref": "#/$defs/JobRef"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Forgets a finished job.",
+      "endpoint": "daemon",
+      "errors": [
+        "UNKNOWN_JOB"
+      ],
+      "name": "job.dismiss",
+      "params": {
+        "$ref": "#/$defs/JobRef"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "event",
+      "doc": "Broadcast.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "job.changed",
+      "params": {
+        "$ref": "#/$defs/JobChanged"
+      },
+      "result": null
+    },
+    {
+      "direction": "event",
+      "doc": "Broadcast.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "job.removed",
+      "params": {
+        "$ref": "#/$defs/JobRef"
+      },
+      "result": null
+    },
+    {
+      "direction": "event",
+      "doc": "Sent only to connections watching the job.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "job.log",
+      "params": {
+        "$ref": "#/$defs/JobLog"
+      },
+      "result": null
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "session.list",
+      "params": null,
+      "result": {
+        "$ref": "#/$defs/SessionListResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "NOT_FOUND",
+        "AGENT_LIVE"
+      ],
+      "name": "session.open",
+      "params": {
+        "$ref": "#/$defs/SessionOpenParams"
+      },
+      "result": {
+        "$ref": "#/$defs/SessionResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "UNKNOWN_SESSION"
+      ],
+      "name": "session.close",
+      "params": {
+        "$ref": "#/$defs/SessionRef"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "A new shell under the same id; the stream's offsets keep counting.",
+      "endpoint": "daemon",
+      "errors": [
+        "UNKNOWN_SESSION",
+        "ROOT_GONE"
+      ],
+      "name": "session.restart",
+      "params": {
+        "$ref": "#/$defs/SessionRef"
+      },
+      "result": {
+        "$ref": "#/$defs/SessionResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "UNKNOWN_SESSION"
+      ],
+      "name": "session.busy",
+      "params": {
+        "$ref": "#/$defs/SessionRef"
+      },
+      "result": {
+        "$ref": "#/$defs/SessionBusyResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "UNKNOWN_SESSION"
+      ],
+      "name": "session.rename",
+      "params": {
+        "$ref": "#/$defs/SessionRenameParams"
+      },
+      "result": {
+        "$ref": "#/$defs/SessionResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "UNKNOWN_SESSION"
+      ],
+      "name": "session.attachment.open",
+      "params": {
+        "$ref": "#/$defs/AttachmentOpenParams"
+      },
+      "result": {
+        "$ref": "#/$defs/AttachmentOpenResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "UNKNOWN_ATTACHMENT"
+      ],
+      "name": "session.attachment.resize",
+      "params": {
+        "$ref": "#/$defs/AttachmentResizeParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "UNKNOWN_ATTACHMENT"
+      ],
+      "name": "session.attachment.close",
+      "params": {
+        "$ref": "#/$defs/AttachmentRef"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "notification",
+      "doc": "A client notification.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "session.attachment.ack",
+      "params": {
+        "$ref": "#/$defs/AttachmentAckParams"
+      },
+      "result": null
+    },
+    {
+      "direction": "event",
+      "doc": "Broadcast.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "session.changed",
+      "params": {
+        "$ref": "#/$defs/SessionResult"
+      },
+      "result": null
+    },
+    {
+      "direction": "event",
+      "doc": "Broadcast.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "session.removed",
+      "params": {
+        "$ref": "#/$defs/SessionRef"
+      },
+      "result": null
+    },
+    {
+      "direction": "event",
+      "doc": "To the connection whose INPUT frame failed.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "session.attachment.error",
+      "params": {
+        "$ref": "#/$defs/AttachmentError"
+      },
+      "result": null
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "agent.list",
+      "params": null,
+      "result": {
+        "$ref": "#/$defs/AgentListResult"
+      }
+    },
+    {
+      "direction": "event",
+      "doc": "Broadcast. Carries the agent's `session` always, `null` once that\nsession is closed.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "agent.changed",
+      "params": {
+        "$ref": "#/$defs/AgentResult"
+      },
+      "result": null
+    },
+    {
+      "direction": "event",
+      "doc": "Broadcast.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "agent.removed",
+      "params": {
+        "$ref": "#/$defs/AgentRef"
+      },
+      "result": null
+    },
+    {
+      "direction": "event",
+      "doc": "Broadcast. Follows a kind's availability.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "agent.kind.changed",
+      "params": {
+        "$ref": "#/$defs/AgentKindStatus"
+      },
+      "result": null
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "NOT_FOUND"
+      ],
+      "name": "fs.list",
+      "params": {
+        "$ref": "#/$defs/FsPathParams"
+      },
+      "result": {
+        "$ref": "#/$defs/FsListResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "NOT_FOUND"
+      ],
+      "name": "fs.read",
+      "params": {
+        "$ref": "#/$defs/FsReadParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Blob"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Replaces this connection's `fs` watch scope.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "fs.watch",
+      "params": {
+        "$ref": "#/$defs/WatchParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "event",
+      "doc": "Scoped to the connections watching the path.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "fs.changed",
+      "params": {
+        "$ref": "#/$defs/FsChanged"
+      },
+      "result": null
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "git.status",
+      "params": {
+        "$ref": "#/$defs/GitStatusParams"
+      },
+      "result": {
+        "$ref": "#/$defs/GitStatusResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "NOT_FOUND"
+      ],
+      "name": "git.show",
+      "params": {
+        "$ref": "#/$defs/GitShowParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Blob"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Replaces this connection's `git` watch scope.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "git.watch",
+      "params": {
+        "$ref": "#/$defs/WatchParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "event",
+      "doc": "Scoped to the connections watching the repo.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "git.changed",
+      "params": {
+        "$ref": "#/$defs/GitRepo"
+      },
+      "result": null
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "plane.list",
+      "params": null,
+      "result": {
+        "$ref": "#/$defs/PlanesModel"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Re-runs `bp list`; the answer arrives as `plane.changed`.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "plane.refresh",
+      "params": null,
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "BP_REFUSED"
+      ],
+      "name": "plane.projects",
+      "params": null,
+      "result": {
+        "$ref": "#/$defs/PlaneProjectsResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "PLANE_EXISTS"
+      ],
+      "name": "plane.createDraft",
+      "params": {
+        "$ref": "#/$defs/PlaneCreateDraftParams"
+      },
+      "result": {
+        "$ref": "#/$defs/Empty"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "Starts a `plane.create` job.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "plane.create",
+      "params": {
+        "$ref": "#/$defs/PlaneCreateParams"
+      },
+      "result": {
+        "$ref": "#/$defs/PlaneCreateResult"
+      }
+    },
+    {
+      "direction": "request",
+      "doc": "",
+      "endpoint": "daemon",
+      "errors": [
+        "BP_REFUSED"
+      ],
+      "name": "plane.dispatch",
+      "params": {
+        "$ref": "#/$defs/PlaneDispatchParams"
+      },
+      "result": {
+        "$ref": "#/$defs/PlaneDispatchResult"
+      }
+    },
+    {
+      "direction": "event",
+      "doc": "Broadcast: the whole model.",
+      "endpoint": "daemon",
+      "errors": [],
+      "name": "plane.changed",
+      "params": {
+        "$ref": "#/$defs/PlanesModel"
+      },
+      "result": null
+    }
+  ],
+  "minProtocolVersion": 1,
+  "protocolVersion": 1,
+  "schema": "protocol.schema.json"
+}

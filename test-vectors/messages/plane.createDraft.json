@@ -1,0 +1,43 @@
+[
+  {
+    "title": "Make a draft",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 55,
+      "method": "plane.createDraft",
+      "params": {
+        "id": "scratch"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 55,
+      "result": {}
+    }
+  },
+  {
+    "title": "The id is taken",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 56,
+      "method": "plane.createDraft",
+      "params": {
+        "id": "login-fix"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 56,
+      "error": {
+        "code": -32000,
+        "message": "login-fix already exists",
+        "data": {
+          "code": "PLANE_EXISTS",
+          "detail": {
+            "id": "login-fix"
+          }
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "title": "Close a session",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "session.close",
+      "params": {
+        "session": "6f1c2a9e-3b7d-4e21-9a0c-5d8e4f7b1a23"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "result": {}
+    }
+  },
+  {
+    "title": "Unknown session",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "session.close",
+      "params": {
+        "session": "nope"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "error": {
+        "code": -32000,
+        "message": "no session nope",
+        "data": {
+          "code": "UNKNOWN_SESSION"
+        }
+      }
+    }
+  }
+]

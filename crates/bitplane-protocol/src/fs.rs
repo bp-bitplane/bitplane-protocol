@@ -15,6 +15,7 @@ pub struct FsPathParams {
     pub path: String,
 }
 
+/// The reply to `fs.list`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -23,6 +24,7 @@ pub struct FsListResult {
     pub entries: Vec<FsEntry>,
 }
 
+/// One entry of a listed folder.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -35,6 +37,7 @@ pub struct FsEntry {
     pub ignored: bool,
 }
 
+/// A file or a folder.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

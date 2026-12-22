@@ -1,9 +1,9 @@
-//! Generates the committed artifacts: TS types (ADR 0021) and the JSON Schema
-//! record of wire changes.
+//! Generates the committed artifacts: TS types (ADR 0021), the JSON Schema
+//! record of wire changes, and the method manifest the docs site renders.
 
 use bitplane_protocol::{
-    Capability, ClientInfo, DaemonInfo, DaemonShutdownParams, ErrorCode, ErrorData, HelloParams,
-    HelloResult, Id, Notification, Request, Response, RpcError,
+    Capability, ClientInfo, DaemonInfo, DaemonShutdownParams, Empty, ErrorCode, ErrorData,
+    HelloParams, HelloResult, Id, Notification, Request, Response, RpcError,
     agent::{
         Agent, AgentError, AgentKindStatus, AgentListResult, AgentRef, AgentResult, AgentState,
         Tracking, WaitingReason,
@@ -46,6 +46,7 @@ use bitplane_protocol::{
 
 pub const TYPESCRIPT_PATH: &str = "ts/src/generated.ts";
 pub const JSON_SCHEMA_PATH: &str = "schema/protocol.schema.json";
+pub const METHODS_PATH: &str = "schema/methods.json";
 
 pub fn typescript() -> String {
     let types = specta::Types::default()
@@ -54,6 +55,7 @@ pub fn typescript() -> String {
         .register::<Notification>()
         .register::<Response>()
         .register::<Outcome>()
+        .register::<Empty>()
         .register::<RpcError>()
         .register::<ErrorData>()
         .register::<ErrorCode>()
@@ -223,12 +225,27 @@ pub fn json_schema() -> String {
     generator.subschema_for::<JobRef>();
     generator.subschema_for::<JobWatchParams>();
     generator.subschema_for::<JobLog>();
+    bitplane_protocol::method::describe(&mut generator);
     let schema = serde_json::json!({
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "bitplane protocol",
         "$defs": generator.take_definitions(true),
     });
     serde_json::to_string_pretty(&schema).expect("schema serializes") + "\n"
+}
+
+/// Every method with its direction, endpoint, errors, and params and result
+/// as `$ref`s into the JSON Schema's `$defs`.
+pub fn methods() -> String {
+    let mut generator = schemars::SchemaGenerator::default();
+    let methods = bitplane_protocol::method::describe(&mut generator);
+    let manifest = serde_json::json!({
+        "protocolVersion": bitplane_protocol::PROTOCOL_VERSION,
+        "minProtocolVersion": bitplane_protocol::MIN_PROTOCOL_VERSION,
+        "schema": "protocol.schema.json",
+        "methods": methods,
+    });
+    serde_json::to_string_pretty(&manifest).expect("manifest serializes") + "\n"
 }
 
 /// The repo root, where the artifact paths are relative to.

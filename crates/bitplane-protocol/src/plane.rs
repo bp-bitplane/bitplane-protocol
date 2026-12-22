@@ -17,6 +17,7 @@ pub struct PlaneInfo {
     pub bp: BpVersion,
 }
 
+/// What `bp --version --json` answered.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -48,6 +49,7 @@ pub struct PlanesModel {
     pub planes: Vec<PlaneRow>,
 }
 
+/// Why the last `bp list` failed.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -77,6 +79,7 @@ pub struct PlaneRow {
     pub findings: Vec<String>,
 }
 
+/// One member of a plane.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -87,6 +90,7 @@ pub struct PlaneMember {
     pub path: String,
 }
 
+/// What a sidebar row is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -114,6 +118,7 @@ pub struct PlaneProjectsResult {
     pub projects: Vec<Project>,
 }
 
+/// One project registered with `bp`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -167,6 +172,7 @@ pub struct PlaneCreateParams {
     pub args: Value,
 }
 
+/// The reply to `plane.create`: the job that builds the plane.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Resize",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 38,
+      "method": "session.attachment.resize",
+      "params": {
+        "attachment": 1,
+        "cols": 100,
+        "rows": 40
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 38,
+      "result": {}
+    }
+  },
+  {
+    "title": "Unknown attachment",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "method": "session.attachment.resize",
+      "params": {
+        "attachment": 9,
+        "cols": 100,
+        "rows": 40
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 39,
+      "error": {
+        "code": -32000,
+        "message": "no attachment 9 on this connection",
+        "data": {
+          "code": "UNKNOWN_ATTACHMENT"
+        }
+      }
+    }
+  }
+]

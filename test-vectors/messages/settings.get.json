@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Read the settings file",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "settings.get"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "result": {
+        "path": "/home/ada/.config/bitplane/sessiond/settings.toml",
+        "revision": "9c1f4e7a2b3d5c6e",
+        "file": {
+          "status": "ok",
+          "document": {
+            "terminal": {
+              "shell": "/bin/zsh"
+            },
+            "env": {
+              "EDITOR": "nvim"
+            }
+          }
+        },
+        "loaded": {
+          "revision": "9c1f4e7a2b3d5c6e",
+          "status": "ok",
+          "warnings": []
+        },
+        "pendingRestart": false,
+        "effective": {
+          "env": {
+            "EDITOR": "nvim"
+          },
+          "agentClaudeEnv": {},
+          "claudeCommand": {
+            "path": "/home/ada/.local/bin/claude",
+            "source": "path"
+          },
+          "shell": {
+            "path": "/bin/zsh",
+            "source": "setting"
+          },
+          "capture": {
+            "enabled": true,
+            "timeoutSecs": 10,
+            "status": "ok"
+          }
+        },
+        "next": {
+          "env": {
+            "EDITOR": "nvim"
+          },
+          "agentClaudeEnv": {},
+          "claudeCommand": {
+            "path": "/home/ada/.local/bin/claude",
+            "source": "path"
+          },
+          "shell": {
+            "path": "/bin/zsh",
+            "source": "setting"
+          },
+          "capture": {
+            "enabled": true,
+            "timeoutSecs": 10,
+            "status": "ok"
+          },
+          "warnings": []
+        }
+      }
+    }
+  }
+]

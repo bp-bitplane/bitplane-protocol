@@ -1,0 +1,46 @@
+[
+  {
+    "title": "Cancel a running job",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "job.cancel",
+      "params": {
+        "job": "0193e4b2-7c1a-7d3e-9f40-6a5b4c3d2e1f"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "result": {}
+    }
+  },
+  {
+    "title": "The job already finished",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "job.cancel",
+      "params": {
+        "job": "0193e4b2-7c1a-7d3e-9f40-6a5b4c3d2e1f"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "error": {
+        "code": -32000,
+        "message": "job 0193e4b2-7c1a-7d3e-9f40-6a5b4c3d2e1f already finished",
+        "data": {
+          "code": "JOB_FINISHED",
+          "detail": {
+            "job": "0193e4b2-7c1a-7d3e-9f40-6a5b4c3d2e1f",
+            "status": {
+              "state": "succeeded"
+            }
+          }
+        }
+      }
+    }
+  }
+]

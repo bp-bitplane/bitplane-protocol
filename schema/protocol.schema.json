@@ -1,6 +1,7 @@
 {
   "$defs": {
     "Agent": {
+      "description": "A coding agent session the daemon tracks, live or resumable.",
       "properties": {
         "agentSession": {
           "type": "string"
@@ -95,6 +96,7 @@
       "type": "object"
     },
     "AgentListResult": {
+      "description": "The reply to `agent.list`: every agent kind with its availability, and every agent.",
       "properties": {
         "agents": {
           "items": {
@@ -140,6 +142,7 @@
       "type": "object"
     },
     "AgentState": {
+      "description": "What the agent is doing, from its hooks or polling.",
       "oneOf": [
         {
           "properties": {
@@ -268,6 +271,7 @@
       "description": "`session.attachment.open`: the reply comes first, then exactly one\nSNAPSHOT frame, then OUTPUT frames from the snapshot's offset.",
       "properties": {
         "cols": {
+          "description": "The size this attachment draws at.",
           "format": "uint16",
           "maximum": 65535,
           "minimum": 0,
@@ -299,6 +303,7 @@
       "type": "object"
     },
     "AttachmentOpenResult": {
+      "description": "The reply to `session.attachment.open`.",
       "properties": {
         "attachment": {
           "format": "uint32",
@@ -330,6 +335,7 @@
       "type": "object"
     },
     "AttachmentResizeParams": {
+      "description": "`session.attachment.resize`: the size this attachment draws at.",
       "properties": {
         "attachment": {
           "format": "uint32",
@@ -378,6 +384,7 @@
       "type": "object"
     },
     "BpVersion": {
+      "description": "What `bp --version --json` answered.",
       "properties": {
         "contract": {
           "description": "The version of `bp`'s wire: its requests, responses, envelope and\nprogress events.",
@@ -420,6 +427,7 @@
       "type": "object"
     },
     "Capture": {
+      "description": "Capturing the login shell's environment, the base layer of every session's environment.",
       "properties": {
         "enabled": {
           "type": "boolean"
@@ -484,6 +492,7 @@
       "type": "object"
     },
     "ClaudeCommandSource": {
+      "description": "Where the `claude` command came from.",
       "oneOf": [
         {
           "enum": [
@@ -504,6 +513,7 @@
       ]
     },
     "ClientInfo": {
+      "description": "The client's name and version, for display and for jobs' `startedBy`.",
       "properties": {
         "name": {
           "type": "string"
@@ -557,15 +567,13 @@
       ],
       "type": "object"
     },
+    "Empty": {
+      "description": "The `{}` result of a request that answers nothing else.",
+      "type": "object"
+    },
     "ErrorCode": {
+      "description": "A protocol error's name, in `data.code`.",
       "oneOf": [
-        {
-          "enum": [
-            "MODULE_UNAVAILABLE",
-            "UNKNOWN_SESSION"
-          ],
-          "type": "string"
-        },
         {
           "const": "HELLO_REQUIRED",
           "description": "The first request on a connection was not `hello`.",
@@ -579,6 +587,16 @@
         {
           "const": "VERSION_MISMATCH",
           "description": "No protocol version both ends speak; `detail` carries the daemon's range.",
+          "type": "string"
+        },
+        {
+          "const": "MODULE_UNAVAILABLE",
+          "description": "The method's module is not available on this host; the message carries\nthe capability's `reason`.",
+          "type": "string"
+        },
+        {
+          "const": "UNKNOWN_SESSION",
+          "description": "No such session on this host.",
           "type": "string"
         },
         {
@@ -649,6 +667,7 @@
       ]
     },
     "ErrorData": {
+      "description": "The protocol part of an [`RpcError`]: which error it is, and its own detail.",
       "properties": {
         "code": {
           "$ref": "#/$defs/ErrorCode"
@@ -770,6 +789,7 @@
       "type": "object"
     },
     "FsEntry": {
+      "description": "One entry of a listed folder.",
       "properties": {
         "ignored": {
           "description": "Matched by the containing repo's ignore rules, or `.git` and\neverything in it.",
@@ -791,6 +811,7 @@
       "type": "object"
     },
     "FsEntryKind": {
+      "description": "A file or a folder.",
       "oneOf": [
         {
           "enum": [
@@ -807,6 +828,7 @@
       ]
     },
     "FsListResult": {
+      "description": "The reply to `fs.list`.",
       "properties": {
         "entries": {
           "description": "Sorted by name.",
@@ -901,6 +923,7 @@
       "type": "object"
     },
     "GatewayHost": {
+      "description": "One host the gateway relays to, at `/ws/hosts/<id>`.",
       "properties": {
         "icon": {
           "description": "The icon the host's config names for it; clients pick a default when absent.",
@@ -1020,6 +1043,7 @@
       "type": "object"
     },
     "GatewayMode": {
+      "description": "Who started the gateway, which decides when it exits.",
       "oneOf": [
         {
           "const": "onDemand",
@@ -1039,6 +1063,7 @@
       ]
     },
     "GitChange": {
+      "description": "One changed path, staged or unstaged.",
       "properties": {
         "from": {
           "description": "The original path of a rename or copy.",
@@ -1062,6 +1087,7 @@
       "type": "object"
     },
     "GitChangeKind": {
+      "description": "How a path changed.",
       "oneOf": [
         {
           "enum": [
@@ -1083,6 +1109,7 @@
       ]
     },
     "GitHead": {
+      "description": "What `HEAD` points at.",
       "oneOf": [
         {
           "properties": {
@@ -1166,6 +1193,7 @@
       "type": "object"
     },
     "GitRev": {
+      "description": "Where `git.show` reads a blob: the `HEAD` commit or the index.",
       "oneOf": [
         {
           "enum": [
@@ -1211,6 +1239,7 @@
       "type": "object"
     },
     "GitStatus": {
+      "description": "A repo's branch, upstream and working-tree changes.",
       "properties": {
         "head": {
           "$ref": "#/$defs/GitHead"
@@ -1270,6 +1299,7 @@
       "type": "object"
     },
     "GitStatusResult": {
+      "description": "The reply to `git.status`.",
       "properties": {
         "repos": {
           "description": "One per requested path, in order.",
@@ -1285,6 +1315,7 @@
       "type": "object"
     },
     "GitTracking": {
+      "description": "Commits on `HEAD` the upstream lacks (`ahead`), and the reverse (`behind`).",
       "properties": {
         "ahead": {
           "format": "uint32",
@@ -1359,6 +1390,7 @@
       "type": "object"
     },
     "HostErrorPhase": {
+      "description": "Where reaching the host failed.",
       "oneOf": [
         {
           "const": "ssh",
@@ -1413,6 +1445,7 @@
       ]
     },
     "HostStatus": {
+      "description": "The gateway's link to the host's daemon.",
       "oneOf": [
         {
           "description": "No host connection; the last one ended cleanly.",
@@ -1530,7 +1563,8 @@
         {
           "type": "string"
         }
-      ]
+      ],
+      "description": "A request id: a number or a string, chosen by the sender and echoed in the response."
     },
     "Job": {
       "description": "The reply's entries to `job.list`, and the `job.changed` event's.",
@@ -1617,6 +1651,7 @@
       "type": "object"
     },
     "JobKind": {
+      "description": "What work a job does; modules contribute kinds.",
       "oneOf": [
         {
           "const": "plane.create",
@@ -1817,6 +1852,7 @@
       "type": "object"
     },
     "NextSettings": {
+      "description": "What the next daemon start would run, and the file's warnings.",
       "properties": {
         "agentClaudeEnv": {
           "additionalProperties": {
@@ -1864,6 +1900,7 @@
       "type": "object"
     },
     "Notification": {
+      "description": "A JSON-RPC notification: never answered.",
       "properties": {
         "jsonrpc": {
           "type": "string"
@@ -1930,6 +1967,7 @@
       "type": "object"
     },
     "PlaneCreateResult": {
+      "description": "The reply to `plane.create`: the job that builds the plane.",
       "properties": {
         "job": {
           "type": "string"
@@ -1973,6 +2011,7 @@
       "type": "object"
     },
     "PlaneKind": {
+      "description": "What a sidebar row is.",
       "oneOf": [
         {
           "const": "plane",
@@ -1997,6 +2036,7 @@
       ]
     },
     "PlaneListError": {
+      "description": "Why the last `bp list` failed.",
       "properties": {
         "envelope": {
           "description": "`bp`'s error envelope when it refused, as with `BP_REFUSED`; absent\nwhen `bp` could not be run."
@@ -2011,6 +2051,7 @@
       "type": "object"
     },
     "PlaneMember": {
+      "description": "One member of a plane.",
       "properties": {
         "member": {
           "description": "`@project` or a repo path, as `bp create` takes it.",
@@ -2124,6 +2165,7 @@
       "type": "object"
     },
     "Project": {
+      "description": "One project registered with `bp`.",
       "properties": {
         "name": {
           "description": "Without the `@`.",
@@ -2141,6 +2183,7 @@
       "type": "object"
     },
     "Request": {
+      "description": "A JSON-RPC request: answered by exactly one [`Response`] with the same `id`.",
       "properties": {
         "id": {
           "$ref": "#/$defs/Id"
@@ -2161,6 +2204,7 @@
       "type": "object"
     },
     "Resolved": {
+      "description": "Settings with defaults applied and `${VAR}` expanded.",
       "properties": {
         "agentClaudeEnv": {
           "additionalProperties": {
@@ -2272,6 +2316,7 @@
       "type": "object"
     },
     "Session": {
+      "description": "One process on the host with its own PTY, outliving every client.",
       "properties": {
         "agent": {
           "anyOf": [
@@ -2337,7 +2382,8 @@
           "type": "integer"
         },
         "size": {
-          "$ref": "#/$defs/Size"
+          "$ref": "#/$defs/Size",
+          "description": "The PTY size, set by the latest active attachment."
         },
         "status": {
           "$ref": "#/$defs/SessionStatus"
@@ -2391,6 +2437,7 @@
       "type": "object"
     },
     "SessionListResult": {
+      "description": "The reply to `session.list`.",
       "properties": {
         "sessions": {
           "items": {
@@ -2429,7 +2476,7 @@
       "type": "object"
     },
     "SessionOpenParams": {
-      "description": "`session.open`: `root` must be an existing directory. `env` is set on top\nof the daemon's login-shell environment. Without `agent` the session is a\nregular terminal running the login shell; with it, an agent terminal.",
+      "description": "`session.open`: `root` must be an existing directory. `env` is set on top\nof the daemon's login-shell environment. Without `agent` the session runs\nthe login shell; with it, it is an agent terminal.",
       "properties": {
         "agent": {
           "anyOf": [
@@ -2514,6 +2561,7 @@
       "type": "object"
     },
     "SessionStatus": {
+      "description": "Whether the session's process runs.",
       "oneOf": [
         {
           "properties": {
@@ -2650,6 +2698,7 @@
       "type": "object"
     },
     "SettingsLoaded": {
+      "description": "The file as this daemon instance loaded it at startup.",
       "properties": {
         "revision": {
           "type": [
@@ -2674,6 +2723,7 @@
       "type": "object"
     },
     "SettingsOp": {
+      "description": "One edit; `path` is the TOML key path, such as `[\"terminal\", \"shell\"]`.",
       "oneOf": [
         {
           "properties": {
@@ -2791,6 +2841,7 @@
       "type": "object"
     },
     "Shell": {
+      "description": "The login shell a session runs unless it is an agent terminal.",
       "properties": {
         "path": {
           "type": "string"
@@ -2806,6 +2857,7 @@
       "type": "object"
     },
     "ShellSource": {
+      "description": "Where the shell came from.",
       "oneOf": [
         {
           "enum": [
@@ -2826,6 +2878,7 @@
       ]
     },
     "Size": {
+      "description": "A terminal size in character cells.",
       "properties": {
         "cols": {
           "format": "uint16",
@@ -2864,6 +2917,7 @@
       ]
     },
     "WaitingReason": {
+      "description": "What a `waiting` agent needs from the user.",
       "oneOf": [
         {
           "enum": [
@@ -2881,6 +2935,7 @@
       ]
     },
     "WarningKind": {
+      "description": "What is wrong with a settings entry.",
       "oneOf": [
         {
           "enum": [

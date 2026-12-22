@@ -5,6 +5,7 @@ use crate::RpcError;
 
 pub const JSONRPC_VERSION: &str = "2.0";
 
+/// A request id: a number or a string, chosen by the sender and echoed in the response.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -14,6 +15,7 @@ pub enum Id {
     String(String),
 }
 
+/// A JSON-RPC request: answered by exactly one [`Response`] with the same `id`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -26,6 +28,7 @@ pub struct Request {
     pub params: Option<Value>,
 }
 
+/// A JSON-RPC notification: never answered.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
@@ -48,6 +51,13 @@ pub struct Response {
     pub outcome: Outcome,
 }
 
+/// The `{}` result of a request that answers nothing else.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "specta", derive(specta::Type))]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+pub struct Empty {}
+
+/// A response carries exactly one of `result` and `error`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

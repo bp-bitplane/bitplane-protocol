@@ -1,0 +1,40 @@
+[
+  {
+    "title": "A plane and a draft",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 52,
+      "method": "plane.list"
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 52,
+      "result": {
+        "planesDir": "/home/ada/planes",
+        "planesDirExists": true,
+        "refreshedAt": 1766300000000,
+        "planes": [
+          {
+            "id": "login-fix",
+            "root": "/home/ada/planes/login-fix",
+            "kind": "plane",
+            "members": [
+              {
+                "member": "@acme/api",
+                "path": "/home/ada/planes/login-fix/acme/api"
+              }
+            ],
+            "findings": []
+          },
+          {
+            "id": "scratch",
+            "root": "/home/ada/planes/scratch",
+            "kind": "draft",
+            "members": [],
+            "findings": []
+          }
+        ]
+      }
+    }
+  }
+]

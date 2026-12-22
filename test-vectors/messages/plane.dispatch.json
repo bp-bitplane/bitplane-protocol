@@ -1,0 +1,61 @@
+[
+  {
+    "title": "Pass a bp request through",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 58,
+      "method": "plane.dispatch",
+      "params": {
+        "request": {
+          "action": "plane_list",
+          "health": "cheap"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 58,
+      "result": {
+        "response": {
+          "action": "plane_list",
+          "planes": []
+        }
+      }
+    }
+  },
+  {
+    "title": "bp refuses",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 59,
+      "method": "plane.dispatch",
+      "params": {
+        "request": {
+          "action": "plane_create",
+          "id": "login-fix",
+          "members": [
+            "@acme/api"
+          ]
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 59,
+      "error": {
+        "code": -32000,
+        "message": "plane login-fix already exists",
+        "data": {
+          "code": "BP_REFUSED",
+          "detail": {
+            "error": "plane_exists",
+            "code": 2,
+            "message": "plane login-fix already exists",
+            "problems": [],
+            "remedy": "Pick another id, or `bp destroy login-fix` first."
+          }
+        }
+      }
+    }
+  }
+]

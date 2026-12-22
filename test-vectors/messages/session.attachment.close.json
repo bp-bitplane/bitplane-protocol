@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Detach",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "method": "session.attachment.close",
+      "params": {
+        "attachment": 1
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 40,
+      "result": {}
+    }
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "title": "A turn starts",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "agent.changed",
+      "params": {
+        "agent": {
+          "kind": "claude",
+          "agentSession": "a6b1e2c3-d4f5-4a6b-8c7d-9e0f1a2b3c4d",
+          "session": "0b8d7c34-91e2-4f5a-8c6b-2e3f4a5b6c7d",
+          "cwd": "/home/ada/planes/login-fix/acme/api",
+          "name": "fix the login redirect",
+          "state": {
+            "kind": "busy"
+          },
+          "tracking": "hooks"
+        }
+      }
+    }
+  },
+  {
+    "title": "A turn ended on an API error",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "agent.changed",
+      "params": {
+        "agent": {
+          "kind": "claude",
+          "agentSession": "a6b1e2c3-d4f5-4a6b-8c7d-9e0f1a2b3c4d",
+          "session": "0b8d7c34-91e2-4f5a-8c6b-2e3f4a5b6c7d",
+          "cwd": "/home/ada/planes/login-fix/acme/api",
+          "name": "fix the login redirect",
+          "state": {
+            "kind": "idle"
+          },
+          "tracking": "hooks",
+          "lastError": {
+            "error": "rate_limit",
+            "message": "Rate limit reached; try again later."
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Its session was closed",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "agent.changed",
+      "params": {
+        "agent": {
+          "kind": "claude",
+          "agentSession": "a6b1e2c3-d4f5-4a6b-8c7d-9e0f1a2b3c4d",
+          "session": null,
+          "cwd": "/home/ada/planes/login-fix/acme/api",
+          "name": "fix the login redirect",
+          "state": {
+            "kind": "exited"
+          },
+          "tracking": "hooks"
+        }
+      }
+    }
+  }
+]
