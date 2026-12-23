@@ -1,5 +1,7 @@
 # bitplane stack — overview
 
+**Historical record.** For how the stack works today, see [System architecture](https://bitplane.cloud/docs/architecture/overview).
+
 Written on 2026-10-18 with the [plan](plan.md) and kept as written. Where a later decision overrode a part, it is followed by *Superseded by* and the ticket that holds the current answer.
 
 Simple tools, one responsibility each, talking only through documented interfaces.
