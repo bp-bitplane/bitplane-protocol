@@ -1,5 +1,5 @@
 //! The `agent` module's method and events: the coding agents running in
-//! agent terminals, of every kind (sessiond ADR 0029).
+//! agent terminals, of every kind.
 
 use serde::{Deserialize, Serialize};
 

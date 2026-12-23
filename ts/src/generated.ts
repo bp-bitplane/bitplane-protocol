@@ -329,7 +329,7 @@ export type DaemonInfo_Serialize = {
 
 /**
  *  `restore: false` hangs up every session and forgets it; `true` leaves
- *  them for the next daemon instance to restore (ADR 0027).
+ *  them for the next daemon instance to restore.
  */
 export type DaemonShutdownParams = {
 	restore: boolean,
@@ -1315,7 +1315,7 @@ export type RpcError_Serialize = {
 /**  One process on the host with its own PTY, outliving every client. */
 export type Session = Session_Serialize | Session_Deserialize;
 
-/**  What an agent terminal runs (sessiond ADR 0029). */
+/**  What an agent terminal runs. */
 export type SessionAgent = {
 	kind: string,
 };

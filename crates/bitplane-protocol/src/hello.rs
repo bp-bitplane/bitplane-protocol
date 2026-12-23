@@ -54,7 +54,7 @@ pub struct DaemonInfo {
 }
 
 /// `restore: false` hangs up every session and forgets it; `true` leaves
-/// them for the next daemon instance to restore (ADR 0027).
+/// them for the next daemon instance to restore.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

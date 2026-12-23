@@ -1,5 +1,5 @@
 //! The `fs` module's methods and events: listing, reading and watching any
-//! path the daemon's OS account can read (sessiond ADR 0032). Paths are
+//! path the daemon's OS account can read. Paths are
 //! absolute.
 
 use serde::{Deserialize, Serialize};

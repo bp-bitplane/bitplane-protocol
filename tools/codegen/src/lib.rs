@@ -1,4 +1,4 @@
-//! Generates the committed artifacts: TS types (ADR 0021), the JSON Schema
+//! Generates the committed artifacts: TS types, the JSON Schema
 //! record of wire changes, and the method manifest the docs site renders.
 
 use bitplane_protocol::{
