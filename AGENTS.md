@@ -10,4 +10,4 @@ GitHub issues across the `bp-bitplane` repos, collected on org Project #1; cross
 
 ### Domain docs
 
-Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+Single-context: `GLOSSARY.md` at the repo root. See `docs/agents/domain.md`.

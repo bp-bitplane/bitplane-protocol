@@ -1,4 +1,4 @@
-//! The root module's `job.*` methods and events (sessiond ADR 0034): work
+//! The root module's `job.*` methods and events: work
 //! that outlives the client that started it, with a phase, a log and
 //! cancel. Modules contribute job kinds; `plane.create` is the only one.
 //! Job state is broadcast, logs are scoped per connection by `job.watch`.

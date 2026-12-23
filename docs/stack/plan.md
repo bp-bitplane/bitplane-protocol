@@ -103,8 +103,8 @@ Use cases driving the design:
 
 ### Protocol
 
-- JSON-RPC 2.0 for control; binary frames for PTY data with byte-ack flow control (reuse cc's ADR 0005 design).
-  *Superseded by* [Source of truth for the protocol schema](https://github.com/bp-bitplane/bitplane-protocol/issues/2) (PTY frames hand-specified, see [frames](../frames.md)) and [Moving bitplane-cc onto the session daemon](https://github.com/bp-bitplane/bitplane-cc/issues/26) (a new ADR supersedes cc ADRs 0004 and 0005).
+- JSON-RPC 2.0 for control; binary frames for PTY data with byte-ack flow control (reuse cc's design).
+  *Superseded by* [Source of truth for the protocol schema](https://github.com/bp-bitplane/bitplane-protocol/issues/2) (PTY frames hand-specified, see [frames](../frames.md)) and [Moving bitplane-cc onto the session daemon](https://github.com/bp-bitplane/bitplane-cc/issues/26).
 - Same message shapes on every hop: Unix socket or stdio to the daemon, WebSocket from client to gateway. The gateway adds a host id, not a new API.
   *Superseded by* [How cc talks to the gateway over a WebSocket](https://github.com/bp-bitplane/bitplane-gateway/issues/4): one `/ws` connection speaking only `gateway.*`, and one connection per host on `/ws/hosts/<id>`, relayed at the byte level.
 - `bitplane-protocol` is versioned independently; every connection starts with a version handshake. The gateway bootstraps `bp` + daemon versions matching its protocol version.

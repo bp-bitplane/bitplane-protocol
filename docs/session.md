@@ -94,6 +94,8 @@ A later SNAPSHOT has an offset at or after the end of the last OUTPUT, and repla
 
 :::caution Open question
 
+A SNAPSHOT taken while a full-screen program uses the alternate screen does not include the primary screen behind it, so the shell output from before the program is missing.
+
 A later SNAPSHOT is indistinguishable from the first: nothing says whether the session restarted or the attachment fell behind. A client can only see the offset jump.
 
 :::

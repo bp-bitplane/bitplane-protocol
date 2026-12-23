@@ -1,7 +1,7 @@
 //! The `plane` module's methods and events: the sidebar model of planes and
 //! drafts, the projects list, draft creation and any `bp` request passed
-//! through (sessiond ADR 0033). `bp`'s own requests, responses and error
-//! envelopes cross as opaque JSON (ADR 0021); their types are bitplane's.
+//! through. `bp`'s own requests, responses and error
+//! envelopes cross as opaque JSON; their types are bitplane's.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

@@ -1,6 +1,6 @@
 # Frames and the envelope
 
-Protocol v1 carries terminal data as binary frames beside JSON-RPC (ADR 0024). This page is the byte layout; `test-vectors/frames.json` is its executable form, and the Rust and TS codecs both run it.
+Protocol v1 carries terminal data as binary frames beside JSON-RPC. This page is the byte layout; `test-vectors/frames.json` is its executable form, and the Rust and TS codecs both run it.
 
 ## Frames
 

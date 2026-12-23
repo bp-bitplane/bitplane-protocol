@@ -89,7 +89,7 @@ pub struct Size {
     pub rows: u16,
 }
 
-/// What an agent terminal runs (sessiond ADR 0029).
+/// What an agent terminal runs.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

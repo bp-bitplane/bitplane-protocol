@@ -30,7 +30,7 @@ flowchart LR
 - A **gateway** gives clients one WebSocket endpoint for many hosts. It answers the `gateway.*` methods itself, and relays every **host connection** to a daemon without reading it.
 - A **client** opens connections and sends requests. It speaks the daemon protocol on each host connection and the `gateway.*` methods on the gateway connection.
 
-The messages are the same on every hop: a hop can change the transport but never the messages ([ADR 0024](adr/0024-one-wire-format-on-every-hop)).
+The messages are the same on every hop: a hop can change the transport but never the messages.
 
 ## How to read this spec
 
@@ -43,7 +43,7 @@ The pages follow the order a client implementer needs them:
 5. [Sessions and attachments](session): their lifecycle, streaming output, and flow control.
 6. The other daemon modules, in any order: [Jobs](job), [Agents](agent), [Files](fs), [Git](git), [Planes](plane) and [Settings](settings).
 
-The **[Reference](/reference)** has every method, type and error, with checked examples. It is generated from the Rust types in the `bitplane-protocol` crate, which are the protocol's schema ([ADR 0021](adr/0021-rust-types-are-the-protocol-schema)). When a spec page and the Reference disagree about a message's shape, the Reference is right; when they disagree about behaviour, the spec page is.
+The **[Reference](/reference)** has every method, type and error, with checked examples. It is generated from the Rust types in the `bitplane-protocol` crate, which are the protocol's schema. When a spec page and the Reference disagree about a message's shape, the Reference is right; when they disagree about behaviour, the spec page is.
 
 ## Versions
 

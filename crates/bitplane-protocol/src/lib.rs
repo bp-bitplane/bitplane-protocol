@@ -1,4 +1,4 @@
-//! Protocol v1 of the bitplane stack (ADR 0021, ADR 0024): wire types and
+//! Protocol v1 of the bitplane stack: wire types and
 //! frame codecs, no logic.
 
 pub mod agent;

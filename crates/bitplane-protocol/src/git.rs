@@ -1,5 +1,5 @@
 //! The `git` module's methods and events: repo status, blobs at HEAD or the
-//! index, and watching repos (sessiond ADR 0032). Repo paths are absolute.
+//! index, and watching repos. Repo paths are absolute.
 
 use serde::{Deserialize, Serialize};
 
