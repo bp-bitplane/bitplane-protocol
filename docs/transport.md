@@ -36,7 +36,7 @@ A peer **MUST NOT** send a JSON frame as a binary message on a gateway connectio
 
 ## Gateway
 
-The gateway listens for WebSockets, by default on `127.0.0.1:7420`:
+The gateway listens for WebSockets, by default at `ws://127.0.0.1:7420`. It has no TLS and no authentication: anyone who can reach the port controls its hosts.
 
 | Path | Connection |
 | --- | --- |
@@ -45,7 +45,9 @@ The gateway listens for WebSockets, by default on `127.0.0.1:7420`:
 
 - The gateway **MUST** refuse a WebSocket request that carries an `Origin` header (HTTP 403), so that no web page can drive it.
 - An unknown host id gets HTTP 404.
-- A client gets host ids from `gateway.hosts.watch`.
+- A client gets host ids from `gateway.hosts.watch`. It **MAY** connect to a host in any state: a host nobody is connected to is `idle`, not `ready`.
+
+[Endpoints](/reference/gateway/endpoints) in the Reference sums up both paths and the order to open them in.
 
 :::caution Open question
 
@@ -68,7 +70,7 @@ The gateway ends a host connection with one of these WebSocket close codes:
 | `4000` | The upstream ended after it was live, or sent a bad frame | Reconnect; compare `daemon.instance` to tell a restarted daemon |
 | `4001` | The upstream could not be opened; the close reason carries the message | Show the reason; the host's status in `gateway.hosts.changed` explains it too |
 | `4003` | The gateway is shutting down | Reconnect to a new gateway |
-| `4004` | The host's daemon is restarting | Reconnect once the host is `ready` again |
+| `4004` | The host's daemon is restarting | Reconnect once the host is no longer `restarting` |
 
 ### The gateway connection
 

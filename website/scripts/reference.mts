@@ -141,6 +141,7 @@ for (const dir of new Set(GROUPS.map((group) => group.dir))) {
     writeFileSync(join(out, dir, `${group.slug}.md`), groupPage(group, i + 1));
   });
 }
+writeFileSync(join(out, "gateway", "endpoints.md"), endpointsPage(0));
 writeFileSync(join(out, "types.md"), typesPage());
 writeFileSync(join(out, "errors.md"), errorsPage());
 writeFileSync(join(out, "glossary.md"), glossaryPage());
@@ -157,6 +158,12 @@ function indexPage(): string {
   for (const section of ["daemon", "gateway"]) {
     const label = CATEGORIES.find((c) => c.dir === section)?.label;
     lines.push("", `## ${label}`);
+    if (section === "gateway") {
+      lines.push(
+        "",
+        "Served at `/ws`. Each host's daemon is at `/ws/hosts/<id>`: see [Endpoints](/reference/gateway/endpoints).",
+      );
+    }
     const modules = [
       ...new Set(GROUPS.filter((g) => g.dir.startsWith(section)).map((g) => g.module)),
     ];
@@ -192,6 +199,66 @@ function groupPage(group: Group, position: number): string {
     for (const m of own.filter((m) => part.owns(m.name))) lines.push(...methodSection(m, 3));
   }
   return `${lines.join("\n")}\n`;
+}
+
+// The gateway's WebSocket paths; docs/transport.md has the rules behind them.
+function endpointsPage(position: number): string {
+  return `${frontMatter({ title: "Endpoints", sidebar_position: position })}# Gateway endpoints
+
+A gateway serves two WebSocket paths, by default at \`ws://127.0.0.1:7420\`. [Transport](/transport#gateway) has the rules behind them.
+
+| Path | Carries | First message |
+| --- | --- | --- |
+| [\`/ws\`](#gateway-connection) | [\`gateway.*\`](/reference/gateway/methods) | [\`gateway.hello\`](${methodLink("gateway.hello")}) |
+| [\`/ws/hosts/<id>\`](#host-connection) | The [daemon modules](/reference#daemon-modules) of host \`<id>\` | [\`hello\`](${methodLink("hello")}) |
+
+## Connecting
+
+\`\`\`mermaid
+sequenceDiagram
+  participant C as client
+  participant G as gateway
+  participant D as daemon
+  C->>G: open /ws
+  C->>G: gateway.hello
+  G-->>C: result
+  C->>G: gateway.hosts.watch
+  G-->>C: result { hosts: [{ id, status, … }] }
+  Note over C,D: for each host the client uses, e.g. local
+  C->>G: open /ws/hosts/local
+  G->>D: start the upstream
+  C->>D: hello
+  D-->>C: result
+\`\`\`
+
+A host does not have to be \`ready\` before a client connects to it: a host nobody is connected to is \`idle\`, and opening a host connection is what makes the gateway reach its daemon.
+
+## \`/ws\`: the gateway connection {#gateway-connection}
+
+One JSON-RPC message per WebSocket **text** message.
+
+| Refused or closed with | When |
+| --- | --- |
+| HTTP \`403\` | The gateway refuses the request's \`Origin\` |
+| Close \`1001\` | The gateway is shutting down |
+| Close \`1003\` | The client sent a binary message |
+| Close \`1008\` | \`gateway.hello\` was refused; the error response comes first |
+
+## \`/ws/hosts/<id>\`: a host connection {#host-connection}
+
+\`<id>\` is the \`id\` of a [\`GatewayHost\`](/reference/types#GatewayHost) from [\`gateway.hosts.watch\`](${methodLink("gateway.hosts.watch")}). JSON-RPC messages are **text** messages; every other [frame](/frames) is a **binary** message holding \`u8 kind · body\`.
+
+| Refused or closed with | When |
+| --- | --- |
+| HTTP \`403\` | The gateway refuses the request's \`Origin\` |
+| HTTP \`404\` | The gateway has no host \`<id>\` |
+| Close \`4000\` | The upstream ended after it was live, or sent a bad frame |
+| Close \`4001\` | The upstream could not be opened; the close reason says why |
+| Close \`4003\` | The gateway is shutting down |
+| Close \`4004\` | The host's daemon is restarting |
+
+[Host connections](/transport#host-connections) says what a client does after each close code.
+`;
 }
 
 function methodSection(m: MethodEntry, level: number): string[] {
