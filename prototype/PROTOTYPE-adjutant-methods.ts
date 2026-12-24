@@ -10,11 +10,15 @@ type Opaque = unknown;
 
 export interface Methods {
   /** The open Adjutant sessions, and from now on the scoped events below. Like gateway.hosts.watch. */
-  "adjutant.watch": { params: void; result: { sessions: AdjutantSession[]; options: Options } };
+  "adjutant.watch": { params: void; result: { sessions: AdjutantSession[]; kinds: Kind[] } };
 
-  /** A new Adjutant session, or the one that already holds `resume`. Runs nothing yet. */
+  /** The closed Adjutant sessions of a plane, newest first. */
+  "adjutant.closed": { params: { root: string }; result: { sessions: AdjutantSession[] } };
+
+  /** A new Adjutant session, or the closed one named by `resume`. Runs nothing yet. */
   "adjutant.open": {
-    params: { root: string; plane?: string; resume?: AgentSessionId };
+    /** `kind` is required for a new session; a resumed one keeps its own. */
+    params: { root: string; plane?: string; kind?: AgentKind; resume?: AdjutantSessionId };
     result: { session: AdjutantSession };
     errors: "NOT_FOUND" | "AGENT_LIVE";
   };
@@ -33,11 +37,12 @@ export interface Methods {
       settings?: Settings;
     };
     result: {};
-    errors: "TURN_RUNNING" | "AGENT_LIVE" | "ROOT_GONE";
+    /** UNSUPPORTED_COMMAND: `/clear` and its aliases, which never reach Claude. */
+    errors: "TURN_RUNNING" | "AGENT_LIVE" | "ROOT_GONE" | "UNSUPPORTED_COMMAND";
   };
   /** Does nothing when the run already ended. */
   "adjutant.stop": { params: Ref & { run: RunId }; result: {} };
-  /** The first answer wins. */
+  /** The first answer wins. After 24 h without one, adjutant denies. */
   "adjutant.answer": {
     params: Ref & { ask: AskId; answer: Answer };
     result: {};
@@ -82,14 +87,17 @@ export interface Events {
 
 type AdjutantSessionId = string; // also TanStack's threadId
 type AgentSessionId = string; // Claude's own
+type AgentKind = string; // as in the protocol's `agent.list`; v1 has only "claude"
 type RunId = string;
 type AskId = string;
 interface Ref { session: AdjutantSessionId }
 
 export interface AdjutantSession {
   id: AdjutantSessionId;
-  /** Minted at open and passed to `claude --session-id`, so it is never null. Finds the session's
-   *  state, last error and kind in `agent.list`. */
+  /** The harness it uses now. v1 has no way to change it, but clients must not rely on that. */
+  kind: AgentKind;
+  /** Minted at open and passed to `claude --session-id`, so it is never null in v1. It can change:
+   *  find the session's agent in `agent.list` by `runBy.id`, which is this session's `id`. */
   agentSession: AgentSessionId;
   root: string;
   plane?: string;
@@ -101,7 +109,9 @@ export interface AdjutantSession {
 }
 
 export interface Settings { model?: string; effort?: string; permissionMode?: string }
-/** What cc's dropdowns offer. */
+/** One harness, and whether a session of it can be opened on this host. */
+export interface Kind { kind: AgentKind; available: boolean; error?: string; options: Options }
+/** What cc's dropdowns offer for one kind. */
 export interface Options { models: Option[]; efforts: Option[]; permissionModes: Option[] }
 export interface Option { value: string; label: string }
 export interface Usage { contextUsed?: number; contextSize?: number; costUsd?: number }
@@ -113,7 +123,7 @@ export interface Ask {
   kind: "tool" | "plan"; // later: "question"
 }
 export type Answer =
-  /** `permissionMode`: for a plan, the mode to go on in. */
+  /** `permissionMode`: for a plan, the mode to go on in. It becomes the session's setting. */
   | { kind: "allow"; permissionMode?: string }
   | { kind: "deny"; message?: string };
 
@@ -123,6 +133,7 @@ export type Answer =
 export interface ToSessiond {
   "adjutant.agent": {
     session: AdjutantSessionId;
+    kind: AgentKind;
     agentSession: AgentSessionId;
     cwd: string;
     name?: string;
@@ -151,6 +162,6 @@ export interface AdjutantError {
   message: string;
   data: {
     code: "ADJUTANT";
-    detail: { code: "UNKNOWN_ADJUTANT_SESSION" | "TURN_RUNNING" | "ASK_GONE" | "ADJUTANT_STOPPED" };
+    detail: { code: "UNKNOWN_ADJUTANT_SESSION" | "TURN_RUNNING" | "UNSUPPORTED_COMMAND" | "ASK_GONE" | "ADJUTANT_STOPPED" };
   };
 }
