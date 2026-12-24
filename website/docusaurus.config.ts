@@ -37,7 +37,7 @@ const config: Config = {
           path: "../docs",
           routeBasePath: "/",
           sidebarPath: "./sidebars.ts",
-          exclude: ["agents/**", "stack/**"],
+          exclude: ["agents/**"],
           numberPrefixParser: false,
           editUrl: ({ docPath }) => `${repo}/edit/main/docs/${docPath}`,
         },
