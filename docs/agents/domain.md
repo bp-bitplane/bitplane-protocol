@@ -4,32 +4,9 @@ How the engineering skills should consume this repo's domain documentation when 
 
 ## Before exploring, read these
 
-- **`GLOSSARY.md`** at the repo root, or
-- **`GLOSSARY-MAP.md`** at the repo root if it exists: it points at one `GLOSSARY.md` per context. Read each one relevant to the topic.
-
-If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates them lazily when terms actually get resolved.
-
-## File structure
-
-Single-context repo (most repos):
-
-```
-/
-├── GLOSSARY.md
-└── src/
-```
-
-Multi-context repo (presence of `GLOSSARY-MAP.md` at the root):
-
-```
-/
-├── GLOSSARY-MAP.md
-└── src/
-    ├── ordering/
-    │   └── GLOSSARY.md
-    └── billing/
-        └── GLOSSARY.md
-```
+- **`GLOSSARY.md`** at the repo root: the terms every bitplane tool shares. This is their only definition; a term only one tool uses belongs to that tool's glossary.
+- **The spec** in `docs/`, starting at `docs/index.md`: one page per part of the protocol.
+- **The architecture docs**, `../bitplane-docs/docs/architecture/` when that sibling checkout exists, or [online](https://bitplane.cloud/docs/architecture/overview): how the daemon, gateway and clients fit together.
 
 ## Use the glossary's vocabulary
 
