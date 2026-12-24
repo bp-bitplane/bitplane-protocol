@@ -8,8 +8,8 @@ use bitplane_protocol::{
     Capability, ClientInfo, DaemonInfo, DaemonShutdownParams, Empty, ErrorCode, ErrorData,
     HelloParams, HelloResult, Id, Notification, Request, Response, RpcError,
     agent::{
-        Agent, AgentError, AgentKindStatus, AgentListResult, AgentRef, AgentResult, AgentState,
-        Tracking, WaitingReason,
+        Agent, AgentError, AgentKindStatus, AgentListResult, AgentRef, AgentResult, AgentRunBy,
+        AgentState, Tracking, WaitingReason,
     },
     fs::{
         Blob, FsChanged, FsEntry, FsEntryKind, FsListResult, FsPathParams, FsReadParams,
@@ -118,6 +118,7 @@ pub fn typescript() -> String {
         .register::<AttachmentAckParams>()
         .register::<AttachmentError>()
         .register::<Agent>()
+        .register::<AgentRunBy>()
         .register::<AgentError>()
         .register::<AgentState>()
         .register::<WaitingReason>()

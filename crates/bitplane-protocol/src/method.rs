@@ -200,8 +200,8 @@ methods! {
         Daemon Event(session::AttachmentError) -> ();
 
     AGENT_LIST AgentList = "agent.list": Daemon Request(()) -> agent::AgentListResult;
-    /// Broadcast. Carries the agent's `session` always, `null` once that
-    /// session is closed.
+    /// Broadcast. Carries the agent's `session` always, `null` when it runs in
+    /// no terminal or once that session is closed.
     AGENT_CHANGED AgentChanged = "agent.changed": Daemon Event(agent::AgentResult) -> ();
     /// Broadcast.
     AGENT_REMOVED AgentRemoved = "agent.removed": Daemon Event(agent::AgentRef) -> ();

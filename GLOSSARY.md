@@ -75,7 +75,7 @@ A long-running operation on a host, with phases, a log and cancel, that outlives
 _Avoid_: Create (as a noun), task, operation
 
 **Agent session**:
-One conversation of a coding agent such as Claude Code, run inside a session and resumable by its own id.
+One conversation of a coding agent such as Claude Code, run inside a session or by a module, and resumable by its own id.
 _Avoid_: Session (when meaning the agent's conversation), chat
 
 **Agent link**:
@@ -83,7 +83,7 @@ The record of which agent session a session last ran; restoring the session resu
 _Avoid_: Agent binding, resume token
 
 **Agent**:
-The daemon's live record of one agent session: its kind, state, cwd, last error, tracking and the session it runs in.
+The daemon's live record of one agent session: its kind, state, cwd, last error, tracking, and the session it runs in or the module that runs it.
 
 **Agent state**:
 Whether an agent is working or its conversation ended: resuming, idle, busy, waiting or exited.

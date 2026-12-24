@@ -4,7 +4,7 @@ title: Agents
 
 # Agents
 
-The `agent` module tracks the coding agents running in agent terminals: what each is doing, and which conversation a terminal resumes. Its method and events are in the [Reference](/reference/daemon/agent); this page is how they behave together and with [sessions](session).
+The `agent` module tracks the coding agents running on the host, in agent terminals or run by another module: what each is doing, and which conversation a terminal resumes. Its method and events are in the [Reference](/reference/daemon/agent); this page is how they behave together and with [sessions](session).
 
 The module needs `session` (see [Capabilities](handshake#capabilities)). It is available whenever `session` is; a missing agent binary makes its **kind** unavailable, not the module.
 
@@ -13,11 +13,14 @@ The module needs `session` (see [Capabilities](handshake#capabilities)). It is a
 - An **agent kind** names one coding agent, such as `claude`. `agent.list` lists the kinds this daemon runs, each with whether it can be launched on this host and, if not, why. Today a daemon runs exactly one kind, `claude`.
 - An **agent terminal** is a session opened with `session.open { agent: { kind } }`: its PTY child is the agent itself, with no shell. `Session.agent` marks it. A regular terminal is never tracked, even when the user starts an agent in it by hand.
 - An **agent session** is one conversation of the agent, named by the agent's own id (`agentSession`). One agent terminal runs a succession of them: `/clear`, `/branch` or an in-session resume start a new one.
-- An **agent** is the daemon's record of one agent session: its kind, state, `cwd`, `name`, `lastError`, tracking, and the `session` it runs in. The daemon lists **at most one agent per session**: the one it last started.
+- An **agent** is the daemon's record of one agent session: its kind, state, `cwd`, `name`, `lastError`, tracking, and the `session` it runs in or the module that runs it (`runBy`). The daemon lists **at most one agent per session**: the one it last started.
+- An agent that runs **in no terminal** is run by another module of the daemon. Its `session` is `null`, and `runBy` names the module and the agent's id there. See [Agents in no terminal](#agents-in-no-terminal).
 - An agent terminal's **agent link** is the agent session that `session.restart` and a daemon restart resume, and where it ran. The link is daemon state and is not on the wire; a client sees it only through what a relaunch resumes.
-- **Tracking** says where an agent's state comes from: `hooks`, the agent reporting each event to the daemon as it happens, or `poll`, the daemon reading the agent's own registry of running agents because the hooks did not load. How hooks reach the daemon is internal to the host and not part of this protocol.
+- **Tracking** says where an agent's state comes from: `hooks`, the agent reporting each event to the daemon as it happens; `poll`, the daemon reading the agent's own registry of running agents because the hooks did not load; or `module`, the module that runs the agent reporting it. How hooks reach the daemon is internal to the host and not part of this protocol.
 
 ## Agent lifecycle
+
+This is the lifecycle of an agent in an agent terminal; [Agents in no terminal](#agents-in-no-terminal) says what differs for the others.
 
 ```mermaid
 stateDiagram-v2
@@ -39,7 +42,7 @@ stateDiagram-v2
   exited --> [*]: replaced in its session
 ```
 
-**Appearing.** An agent is listed when its agent session starts in an agent terminal, not when the terminal opens:
+**Appearing.** An agent in an agent terminal is listed when its agent session starts, not when the terminal opens:
 
 - With hooks, on the agent's start report, `idle`, `tracking: "hooks"`.
 - Launched resuming an agent session (`session.open` with `resume`, `session.restart`, or a daemon restart relaunching the link), at once, `resuming`. The same agent session already listed is updated in place, not added again.
@@ -50,14 +53,14 @@ So an agent terminal can run for a while, or for good, with no agent listed. A c
 **State.**
 
 - `busy` is a turn running; `idle` is waiting for the next prompt; `waiting` is a turn blocked on the user, with `reason` `permission` or `input` from hooks, and `other` only from the registry.
-- `lastError` is set when a turn ends on an API error, and only hooks report it. The next prompt clears it; a turn that ends normally does not.
-- `name` comes only from the registry. It is never cleared once set.
+- `lastError` is set when a turn ends on an API error, and polling never reports it. The next prompt clears it; a turn that ends normally does not.
+- In an agent terminal, `name` comes only from the registry. It is never cleared once set.
 - `tracking` changes from `poll` to `hooks` if a start report arrives later.
 - The registry is authoritative: when it disagrees with the last hook, the next read wins, so a state reached by a hook can flip back for up to one poll. Any transition between `idle`, `busy` and `waiting` can come from a poll.
 
 **Exit.** An agent becomes `exited` when the agent reports its session ended, its terminal's process exits or is replaced (`session.restart`), its process leaves the terminal (moved to the agent's background), or its session is closed. An exited agent stays listed.
 
-**Replacement.** When an agent terminal starts a different agent session, the previous agent of that session, in any state, is removed with `agent.removed` before the new one's `agent.changed`. This is the only time `agent.removed` is sent.
+**Replacement.** When an agent terminal starts a different agent session, the previous agent of that session, in any state, is removed with `agent.removed` before the new one's `agent.changed`. Otherwise `agent.removed` is sent only for an [agent in no terminal](#agents-in-no-terminal).
 
 :::caution Open question
 
@@ -65,12 +68,29 @@ So an agent terminal can run for a while, or for good, with no agent listed. A c
 
 :::
 
+## Agents in no terminal
+
+A module can run an agent itself, without a PTY. Such an agent is in `agent.list` and `agent.changed` like any other, with `session: null`, `runBy: { module, id }` and `tracking: "module"`. It is listed, and its `state`, `name` and `lastError` change, when that module reports it: hooks, the registry and the agent link play no part.
+
+`session: null` alone does not mean that an agent has exited:
+
+| `session` | `runBy` | The agent |
+| --- | --- | --- |
+| an id | absent | runs, or last ran, in that session |
+| `null` | set | is run by that module, in no terminal |
+| `null` | absent | ran in a session that was closed, or was released by its module |
+
+A client **MUST** read `state` to learn whether an agent has exited, and **MUST** accept a `runBy.module` it does not know: the agent's state still holds, but the client has no way to open it.
+
+- **While the module has the agent open**, in any state and also between turns, `session.open` with `resume` gets [`AGENT_LIVE`](/reference/errors#AGENT_LIVE), without `detail.session`, since there is no session to name.
+- **When the module releases the agent**, it stays listed as `exited`, without `runBy`, and can be resumed in a terminal like one whose session was closed. An agent that never had a turn has nothing to resume and is removed with `agent.removed` instead.
+
 ## Agent terminals
 
 `session.open { agent: { kind, resume?, cwd? } }` opens an agent terminal. Its fields are documented on [`SessionOpenAgent`](/reference/types#SessionOpenAgent); together with the session they behave as follows.
 
 - **Where it starts.** The agent starts in the first of: `cwd`; when resuming, where the daemon knows that agent session ran; the root. `cwd` may lie outside the root. Later launches of the session start where its link says.
-- **Resuming.** `resume` **MUST** be an agent session id of letters, digits, `-` and `_` that does not start with `-` (else `-32602`). An agent session that is `resuming`, `idle`, `busy` or `waiting` in another session gets [`AGENT_LIVE`](/reference/errors#AGENT_LIVE), with that session in `detail.session`, and no session is created. An `exited` agent, or one whose session was closed, can be resumed anywhere; its agent moves to the new session.
+- **Resuming.** `resume` **MUST** be an agent session id of letters, digits, `-` and `_` that does not start with `-` (else `-32602`). An agent session that is `resuming`, `idle`, `busy` or `waiting` in another session gets [`AGENT_LIVE`](/reference/errors#AGENT_LIVE), with that session in `detail.session`, and no session is created. An `exited` agent, including one whose session was closed, can be resumed anywhere; its agent moves to the new session. For an agent that a module runs, see [Agents in no terminal](#agents-in-no-terminal).
 - **Launch failures.** An unknown kind, a kind whose binary is missing, or a `cwd` that is not a directory still creates the session, `spawnFailed { error }`, persisted with its link; `session.restart` launches it once the cause is fixed. A client **SHOULD** offer only kinds that `agent.list` reports `available`.
 - **The link.** A launch resuming an agent session sets the link to it. Otherwise the link moves to a new agent session only once that agent session has had a turn, since an agent session with no conversation cannot be resumed; an agent session started by an in-session resume takes the link at once. Exiting never clears the link: only `session.close` forgets it. Without hooks, the link follows the registry's id once the registry sees it in a turn.
 - **Restart.** `session.restart` of an agent terminal relaunches the agent resuming the link, or fresh without one. The agents the old process ran become `exited` first.
@@ -111,8 +131,8 @@ The daemon does not watch for the binary appearing or disappearing: until a clie
 
 Every agent event is **broadcast** to every connection.
 
-- `agent.changed` carries the whole agent after any change to it: listed, state, `lastError`, `name`, tracking, or its session moving or closing. It fires only when the agent actually changed, except that an agent session starting again (a resume, or a start report for the agent session already listed) always sends one. A client **SHOULD** replace its copy wholesale, keyed by `agentSession`.
-- `agent.removed` drops an agent: its session started another agent session.
+- `agent.changed` carries the whole agent after any change to it: listed, state, `lastError`, `name`, tracking, `runBy`, or its session moving or closing. It fires only when the agent actually changed, except that an agent session starting again (a resume, or a start report for the agent session already listed) always sends one. A client **SHOULD** replace its copy wholesale, keyed by `agentSession`.
+- `agent.removed` drops an agent: its session started another agent session, or its module released it before its first turn.
 - `agent.kind.changed`: see [Agent kinds](#agent-kinds).
 
 A client **MAY** keep its agent list current from `agent.list` plus these events alone.
@@ -122,9 +142,9 @@ A client **MAY** keep its agent list current from `agent.list` plus these events
 - The agent module follows the session module, so its events can run ahead of or behind the session's. A client **MUST** accept an `agent.changed` naming a session it has not seen yet: `session.open` with `resume` emits the `resuming` agent before the response and before that session's `session.changed`.
 - On `session.close`, `session.removed` comes first, then `agent.changed` with `session: null`.
 - On process exit, the session's `session.changed` (`exited`) and the agent's `agent.changed` (`exited`) arrive in either order; the agent's own end report can precede both.
-- A turn ending (`busy` to `idle` or `waiting`) updates the session's `lastActiveAt`, which sends a `session.changed` after the `agent.changed`.
-- Hooks change state at once. The registry is read every 3 s while any agent is `busy`, `waiting` or tracked by poll, every 30 s while any agent is live, and not at all otherwise. A client **SHOULD NOT** depend on these intervals.
-- Agents whose session was closed stay listed until the daemon restarts.
+- A turn ending (`busy` to `idle` or `waiting`) updates the `lastActiveAt` of the agent's session, if it runs in one, which sends a `session.changed` after the `agent.changed`.
+- Hooks change state at once. The registry is read every 3 s while any agent in a terminal is `busy`, `waiting` or tracked by poll, every 30 s while any is live, and not at all otherwise. A client **SHOULD NOT** depend on these intervals.
+- Agents whose session was closed, or that their module released, stay listed until the daemon restarts.
 
 ### Across daemon restarts
 
@@ -132,7 +152,7 @@ The daemon does not persist agents, only each agent terminal's link. After a dae
 
 - An agent terminal that was running with a link is relaunched resuming it, and its agent is listed `resuming`. One without a link is relaunched fresh, with no agent until it starts.
 - An agent terminal whose agent had exited comes back `exited` with no process; one whose root is gone comes back `exited` too, and one that cannot be launched `spawnFailed`. For each, the agent of its link is listed `exited`.
-- Agents of closed sessions are gone, with no `agent.removed`. `name` and `lastError` are gone until the agent reports them again.
+- Agents of closed sessions, and those their module released, are gone, with no `agent.removed`. An agent a module still has open is listed again when that module reports it. `name` and `lastError` are gone until the agent reports them again.
 
 A client that sees a new `instance` **MUST** drop its agent list and call `agent.list`.
 
@@ -141,11 +161,12 @@ A client that sees a new `instance` **MUST** drop its agent list and call `agent
 | Situation | What the client gets | What it should do |
 | --- | --- | --- |
 | Resuming an agent session live in another session | `AGENT_LIVE` with `detail.session` | Show that session instead |
+| Resuming an agent session that a module has open | `AGENT_LIVE` without `detail.session` | Say that it is open there; it can be resumed once the module releases it |
 | A malformed `resume` id | `-32602` | Fix the id; nothing was created |
 | The kind cannot be launched | `available: false` with `error`; the session `spawnFailed` | Show the error; `session.restart` once fixed |
 | The agent's `cwd` is not a directory | the session `spawnFailed`, link kept | `session.restart` once the directory is back |
 | The agent's hooks did not load | `tracking: "poll"` | Warn that state is coarse and lags; no `lastError` |
-| The agent exited | the agent `exited`, the session `exited` | Offer `session.restart` to resume |
+| The agent of an agent terminal exited | the agent `exited`, the session `exited` | Offer `session.restart` to resume |
 | The `session` module is unavailable | [`MODULE_UNAVAILABLE`](/reference/errors#MODULE_UNAVAILABLE) on `agent.list` | Hide agent features |
 | The daemon restarted | a new `instance` | Re-list agents and sessions |
 

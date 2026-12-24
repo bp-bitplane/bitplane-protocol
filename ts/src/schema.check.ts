@@ -33,6 +33,7 @@ export type Checks = [
   Expect<Fits<typeof Schemas.AgentListResult, Wire.AgentListResult_Deserialize>>,
   Expect<Fits<typeof Schemas.AgentRef, Wire.AgentRef>>,
   Expect<Fits<typeof Schemas.AgentResult, Wire.AgentResult_Deserialize>>,
+  Expect<Fits<typeof Schemas.AgentRunBy, Wire.AgentRunBy>>,
   Expect<Fits<typeof Schemas.AgentState, Wire.AgentState>>,
   Expect<Fits<typeof Schemas.AttachmentAckParams, Wire.AttachmentAckParams>>,
   Expect<Fits<typeof Schemas.AttachmentError, Wire.AttachmentError>>,

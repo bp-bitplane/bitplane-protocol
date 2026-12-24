@@ -413,7 +413,7 @@
     },
     {
       "direction": "event",
-      "doc": "Broadcast. Carries the agent's `session` always, `null` once that\nsession is closed.",
+      "doc": "Broadcast. Carries the agent's `session` always, `null` when it runs in\nno terminal or once that session is closed.",
       "endpoint": "daemon",
       "errors": [],
       "name": "agent.changed",

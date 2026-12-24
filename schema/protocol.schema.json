@@ -22,7 +22,7 @@
               "type": "null"
             }
           ],
-          "description": "Why the last turn failed; cleared by the next prompt. Only hooks report it."
+          "description": "Why the last turn failed; cleared by the next prompt. Polling never reports it."
         },
         "name": {
           "type": [
@@ -30,8 +30,19 @@
             "null"
           ]
         },
+        "runBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentRunBy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Set while a module has the agent open, in no terminal."
+        },
         "session": {
-          "description": "The session the agent runs in; `null` once that session is closed.",
+          "description": "The session the agent runs in; `null` when it runs in no terminal, or once\nthat session is closed. Only `state` says whether the agent has exited.",
           "type": [
             "string",
             "null"
@@ -141,8 +152,26 @@
       ],
       "type": "object"
     },
+    "AgentRunBy": {
+      "description": "The module that runs an agent in no terminal.",
+      "properties": {
+        "id": {
+          "description": "The agent's id in that module, not its `agentSession`.",
+          "type": "string"
+        },
+        "module": {
+          "description": "The module's name, as in the capabilities of `hello`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "module",
+        "id"
+      ],
+      "type": "object"
+    },
     "AgentState": {
-      "description": "What the agent is doing, from its hooks or polling.",
+      "description": "What the agent is doing; `tracking` says who reports it.",
       "oneOf": [
         {
           "properties": {
@@ -626,7 +655,7 @@
         },
         {
           "const": "AGENT_LIVE",
-          "description": "`session.open { agent: { resume } }` names an agent session already running or\nresuming in another session.",
+          "description": "`session.open { agent: { resume } }` names an agent session already running or\nresuming in another session, or open in the module that runs it.",
           "type": "string"
         },
         {
@@ -2900,13 +2929,18 @@
       "type": "object"
     },
     "Tracking": {
-      "description": "Where the agent's state comes from: its hooks, or only polling the agent\nwhen its hooks did not load.",
+      "description": "Where the agent's state comes from: its hooks, only polling the agent\nwhen its hooks did not load, or the module that runs it.",
       "oneOf": [
         {
           "enum": [
             "hooks",
             "poll"
           ],
+          "type": "string"
+        },
+        {
+          "const": "module",
+          "description": "Reported by the module in `runBy`.",
           "type": "string"
         },
         {

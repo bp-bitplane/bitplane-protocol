@@ -82,7 +82,7 @@ const GROUPS: Group[] = [
     "daemon",
     "agent",
     "agent",
-    "Coding agents running in agent terminals.",
+    "Coding agents, in agent terminals or run by a module.",
     ns("agent"),
   ),
   group("fs", "daemon", "fs", "fs", "Listing, reading and watching paths on the host.", ns("fs")),
