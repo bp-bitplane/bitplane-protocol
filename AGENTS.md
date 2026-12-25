@@ -1,6 +1,6 @@
 # bitplane-protocol
 
-Wire protocol shared by the bitplane stack: schema plus Rust and TypeScript types, no logic. Hosts the stack's cross-cutting issues; the [roadmap issue](https://github.com/bp-bitplane/bitplane-protocol/issues/71) holds the context they share.
+Wire protocol shared by the bitplane stack: schema plus Rust and TypeScript types, no logic. Hosts the stack's cross-cutting issues.
 
 ## Agent skills
 
