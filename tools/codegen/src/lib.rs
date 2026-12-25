@@ -1,5 +1,8 @@
 //! Generates the committed artifacts: TS types, the JSON Schema
-//! record of wire changes, and the method manifest the docs site renders.
+//! record of wire changes, Effect schemas decoding it, and the method
+//! manifest the docs site renders.
+
+mod effect;
 
 use bitplane_protocol::{
     Capability, ClientInfo, DaemonInfo, DaemonShutdownParams, Empty, ErrorCode, ErrorData,
@@ -47,6 +50,8 @@ use bitplane_protocol::{
 pub const TYPESCRIPT_PATH: &str = "ts/src/generated.ts";
 pub const JSON_SCHEMA_PATH: &str = "schema/protocol.schema.json";
 pub const METHODS_PATH: &str = "schema/methods.json";
+pub const EFFECT_SCHEMA_PATH: &str = "ts/src/schema.ts";
+pub const EFFECT_SCHEMA_CHECK_PATH: &str = "ts/src/schema.check.ts";
 
 pub fn typescript() -> String {
     let types = specta::Types::default()
@@ -234,6 +239,16 @@ pub fn json_schema() -> String {
     serde_json::to_string_pretty(&schema).expect("schema serializes") + "\n"
 }
 
+/// Effect schemas for every JSON Schema definition.
+pub fn effect_schema() -> String {
+    effect::effect_schema(&parsed_json_schema())
+}
+
+/// Type-level checks that each Effect schema matches its TS type.
+pub fn effect_schema_check() -> String {
+    effect::effect_schema_check(&parsed_json_schema(), &typescript())
+}
+
 /// Every method with its direction, endpoint, errors, and params and result
 /// as `$ref`s into the JSON Schema's `$defs`.
 pub fn methods() -> String {
@@ -251,4 +266,8 @@ pub fn methods() -> String {
 /// The repo root, where the artifact paths are relative to.
 pub fn repo_root() -> std::path::PathBuf {
     std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
+}
+
+fn parsed_json_schema() -> serde_json::Value {
+    serde_json::from_str(&json_schema()).expect("the JSON Schema parses")
 }
