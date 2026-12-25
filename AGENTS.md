@@ -1,12 +1,8 @@
 # bitplane-protocol
 
-Wire protocol shared by the bitplane stack: schema plus Rust and TypeScript types, no logic. Hosts the stack's cross-cutting issues and wayfinder maps; the [roadmap issue](https://github.com/bp-bitplane/bitplane-protocol/issues/71) indexes the maps and holds the context they share.
+Wire protocol shared by the bitplane stack: schema plus Rust and TypeScript types, no logic. Hosts the stack's cross-cutting issues.
 
 ## Agent skills
-
-### Issue tracker
-
-GitHub issues across the `bp-bitplane` repos, collected on org Project #1; cross-cutting work goes in `bitplane-protocol`. See `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 
