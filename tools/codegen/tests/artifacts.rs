@@ -1,8 +1,9 @@
-//! The committed TS types, JSON Schema and method manifest must match the
-//! Rust types.
+//! The committed TS types, JSON Schema, Effect schemas and method manifest
+//! must match the Rust types.
 
 use codegen::{
-    JSON_SCHEMA_PATH, METHODS_PATH, TYPESCRIPT_PATH, json_schema, methods, repo_root, typescript,
+    EFFECT_SCHEMA_CHECK_PATH, EFFECT_SCHEMA_PATH, JSON_SCHEMA_PATH, METHODS_PATH, TYPESCRIPT_PATH,
+    effect_schema, effect_schema_check, json_schema, methods, repo_root, typescript,
 };
 
 #[test]
@@ -13,6 +14,12 @@ fn committed_typescript_is_current() {
 #[test]
 fn committed_json_schema_is_current() {
     check(JSON_SCHEMA_PATH, &json_schema());
+}
+
+#[test]
+fn committed_effect_schema_is_current() {
+    check(EFFECT_SCHEMA_PATH, &effect_schema());
+    check(EFFECT_SCHEMA_CHECK_PATH, &effect_schema_check());
 }
 
 #[test]
