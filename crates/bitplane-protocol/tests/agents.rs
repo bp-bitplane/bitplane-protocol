@@ -1,6 +1,6 @@
 use bitplane_protocol::agent::{
-    Agent, AgentError, AgentKindStatus, AgentListResult, AgentRef, AgentState, Tracking,
-    WaitingReason,
+    Agent, AgentError, AgentKindStatus, AgentListResult, AgentRef, AgentRunBy, AgentState,
+    Tracking, WaitingReason,
 };
 use bitplane_protocol::method;
 use serde_json::json;
@@ -11,6 +11,7 @@ fn an_agent_always_carries_its_session_and_tags_its_state_by_kind() {
         kind: "claude".into(),
         agent_session: "a1".into(),
         session: None,
+        run_by: None,
         cwd: "/planes/web".into(),
         name: None,
         state: AgentState::Waiting {
@@ -36,11 +37,46 @@ fn an_agent_always_carries_its_session_and_tags_its_state_by_kind() {
 }
 
 #[test]
+fn an_agent_in_no_terminal_names_the_module_that_runs_it() {
+    let agent = Agent {
+        kind: "claude".into(),
+        agent_session: "a1".into(),
+        session: None,
+        run_by: Some(AgentRunBy {
+            module: "example".into(),
+            id: "e1".into(),
+        }),
+        cwd: "/planes/web".into(),
+        name: None,
+        state: AgentState::Busy,
+        last_error: None,
+        tracking: Tracking::Module,
+    };
+
+    let value = serde_json::to_value(&agent).unwrap();
+
+    assert_eq!(
+        value,
+        json!({
+            "kind": "claude",
+            "agentSession": "a1",
+            "session": null,
+            "runBy": {"module": "example", "id": "e1"},
+            "cwd": "/planes/web",
+            "state": {"kind": "busy"},
+            "tracking": "module",
+        })
+    );
+    assert_eq!(serde_json::from_value::<Agent>(value).unwrap(), agent);
+}
+
+#[test]
 fn a_last_error_is_sent_only_when_set() {
     let agent = Agent {
         kind: "claude".into(),
         agent_session: "a1".into(),
         session: Some("s1".into()),
+        run_by: None,
         cwd: "/planes/web".into(),
         name: Some("web-fix".into()),
         state: AgentState::Idle,

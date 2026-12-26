@@ -100,11 +100,20 @@ export const AgentError = Schema.Struct({
 });
 export type AgentError = typeof AgentError.Type;
 
+/** The module that runs an agent in no terminal. */
+export const AgentRunBy = Schema.Struct({
+  /** The agent's id in that module, not its `agentSession`. */
+  id: Schema.String,
+  /** The module's name, as in the capabilities of `hello`. */
+  module: Schema.String,
+});
+export type AgentRunBy = typeof AgentRunBy.Type;
+
 /** What a `waiting` agent needs from the user. */
 export const WaitingReason = openLiterals("unknown", ["permission", "input", "other", "unknown"]);
 export type WaitingReason = typeof WaitingReason.Type;
 
-/** What the agent is doing, from its hooks or polling. */
+/** What the agent is doing; `tracking` says who reports it. */
 export const AgentState = openTagged(
   "kind", "unknown",
   [
@@ -132,10 +141,10 @@ export const AgentState = openTagged(
 export type AgentState = typeof AgentState.Type;
 
 /**
- * Where the agent's state comes from: its hooks, or only polling the agent
- * when its hooks did not load.
+ * Where the agent's state comes from: its hooks, only polling the agent
+ * when its hooks did not load, or the module that runs it.
  */
-export const Tracking = openLiterals("unknown", ["hooks", "poll", "unknown"]);
+export const Tracking = openLiterals("unknown", ["hooks", "poll", "module", "unknown"]);
 export type Tracking = typeof Tracking.Type;
 
 /** A coding agent session the daemon tracks, live or resumable. */
@@ -144,10 +153,15 @@ export const Agent = Schema.Struct({
   /** Where the agent session ran; resuming it without a `cwd` starts it there again. */
   cwd: Schema.String,
   kind: Schema.String,
-  /** Why the last turn failed; cleared by the next prompt. Only hooks report it. */
+  /** Why the last turn failed; cleared by the next prompt. Polling never reports it. */
   lastError: withDefault(Schema.NullOr(AgentError), null),
   name: withDefault(Schema.NullOr(Schema.String), null),
-  /** The session the agent runs in; `null` once that session is closed. */
+  /** Set while a module has the agent open, in no terminal. */
+  runBy: withDefault(Schema.NullOr(AgentRunBy), null),
+  /**
+   * The session the agent runs in; `null` when it runs in no terminal, or once
+   * that session is closed. Only `state` says whether the agent has exited.
+   */
   session: withDefault(Schema.NullOr(Schema.String), null),
   state: AgentState,
   tracking: Tracking,

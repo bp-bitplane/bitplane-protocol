@@ -52,7 +52,7 @@ pub enum ErrorCode {
     /// A path the request names does not exist.
     NotFound,
     /// `session.open { agent: { resume } }` names an agent session already running or
-    /// resuming in another session.
+    /// resuming in another session, or open in the module that runs it.
     AgentLive,
     /// `plane.createDraft` names an entry already in the planes directory.
     PlaneExists,

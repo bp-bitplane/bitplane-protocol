@@ -62,5 +62,29 @@
         }
       }
     }
+  },
+  {
+    "title": "A turn starts in an agent that runs in no terminal",
+    "event": {
+      "jsonrpc": "2.0",
+      "method": "agent.changed",
+      "params": {
+        "agent": {
+          "kind": "claude",
+          "agentSession": "c7d8e9f0-1a2b-4c3d-8e4f-5a6b7c8d9e0f",
+          "session": null,
+          "runBy": {
+            "module": "example",
+            "id": "5e6f7a8b-9c0d-4e1f-a2b3-c4d5e6f7a8b9"
+          },
+          "cwd": "/home/ada/planes/login-fix/acme/api",
+          "name": "review the login redirect",
+          "state": {
+            "kind": "busy"
+          },
+          "tracking": "module"
+        }
+      }
+    }
   }
 ]

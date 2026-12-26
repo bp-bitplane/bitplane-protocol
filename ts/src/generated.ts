@@ -81,7 +81,15 @@ export type AgentResult_Serialize = {
 	agent: Agent_Serialize,
 };
 
-/**  What the agent is doing, from its hooks or polling. */
+/**  The module that runs an agent in no terminal. */
+export type AgentRunBy = {
+	/**  The module's name, as in the capabilities of `hello`. */
+	module: string,
+	/**  The agent's id in that module, not its `agentSession`. */
+	id: string,
+};
+
+/**  What the agent is doing; `tracking` says who reports it. */
 export type AgentState = { kind: "idle" } | 
 /**  A turn is running. */
 { kind: "busy" } | { kind: "waiting"; reason: WaitingReason } | 
@@ -94,13 +102,18 @@ export type AgentState = { kind: "idle" } |
 export type Agent_Deserialize = {
 	kind: string,
 	agentSession: string,
-	/**  The session the agent runs in; `null` once that session is closed. */
+	/**
+	 *  The session the agent runs in; `null` when it runs in no terminal, or once
+	 *  that session is closed. Only `state` says whether the agent has exited.
+	 */
 	session: string | null,
+	/**  Set while a module has the agent open, in no terminal. */
+	runBy?: AgentRunBy | null,
 	/**  Where the agent session ran; resuming it without a `cwd` starts it there again. */
 	cwd: string,
 	name?: string | null,
 	state: AgentState,
-	/**  Why the last turn failed; cleared by the next prompt. Only hooks report it. */
+	/**  Why the last turn failed; cleared by the next prompt. Polling never reports it. */
 	lastError?: AgentError_Deserialize | null,
 	tracking: Tracking,
 };
@@ -109,13 +122,18 @@ export type Agent_Deserialize = {
 export type Agent_Serialize = {
 	kind: string,
 	agentSession: string,
-	/**  The session the agent runs in; `null` once that session is closed. */
+	/**
+	 *  The session the agent runs in; `null` when it runs in no terminal, or once
+	 *  that session is closed. Only `state` says whether the agent has exited.
+	 */
 	session: string | null,
+	/**  Set while a module has the agent open, in no terminal. */
+	runBy?: AgentRunBy | null,
 	/**  Where the agent session ran; resuming it without a `cwd` starts it there again. */
 	cwd: string,
 	name?: string | null,
 	state: AgentState,
-	/**  Why the last turn failed; cleared by the next prompt. Only hooks report it. */
+	/**  Why the last turn failed; cleared by the next prompt. Polling never reports it. */
 	lastError?: AgentError_Serialize | null,
 	tracking: Tracking,
 };
@@ -365,7 +383,7 @@ export type ErrorCode =
 "NOT_FOUND" | 
 /**
  *  `session.open { agent: { resume } }` names an agent session already running or
- *  resuming in another session.
+ *  resuming in another session, or open in the module that runs it.
  */
 "AGENT_LIVE" | 
 /**  `plane.createDraft` names an entry already in the planes directory. */
@@ -1651,10 +1669,12 @@ export type Size = {
 };
 
 /**
- *  Where the agent's state comes from: its hooks, or only polling the agent
- *  when its hooks did not load.
+ *  Where the agent's state comes from: its hooks, only polling the agent
+ *  when its hooks did not load, or the module that runs it.
  */
 export type Tracking = "hooks" | "poll" | 
+/**  Reported by the module in `runBy`. */
+"module" | 
 /**  Any mode this build does not know, from a newer peer. */
 "unknown";
 
