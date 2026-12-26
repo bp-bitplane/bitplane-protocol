@@ -1316,8 +1316,26 @@ export type RpcError_Serialize = {
 export type Session = Session_Serialize | Session_Deserialize;
 
 /**  What an agent terminal runs. */
-export type SessionAgent = {
+export type SessionAgent = SessionAgent_Serialize | SessionAgent_Deserialize;
+
+/**  What an agent terminal runs. */
+export type SessionAgent_Deserialize = {
 	kind: string,
+	/**
+	 *  The agent link: the agent session `session.restart` resumes. Absent
+	 *  when a restart starts the agent fresh.
+	 */
+	agentSession?: string | null,
+};
+
+/**  What an agent terminal runs. */
+export type SessionAgent_Serialize = {
+	kind: string,
+	/**
+	 *  The agent link: the agent session `session.restart` resumes. Absent
+	 *  when a restart starts the agent fresh.
+	 */
+	agentSession?: string | null,
 };
 
 /**
@@ -1496,7 +1514,7 @@ export type Session_Deserialize = {
 	foreground?: string | null,
 	status: SessionStatus,
 	/**  Set on an agent terminal, whose process is the agent itself, not a shell. */
-	agent?: SessionAgent | null,
+	agent?: SessionAgent_Deserialize | null,
 	/**
 	 *  The root no longer exists; a running shell keeps running, and
 	 *  `session.restart` gets `ROOT_GONE` until it is back.
@@ -1533,7 +1551,7 @@ export type Session_Serialize = {
 	foreground?: string | null,
 	status: SessionStatus,
 	/**  Set on an agent terminal, whose process is the agent itself, not a shell. */
-	agent?: SessionAgent | null,
+	agent?: SessionAgent_Serialize | null,
 	/**
 	 *  The root no longer exists; a running shell keeps running, and
 	 *  `session.restart` gets `ROOT_GONE` until it is back.

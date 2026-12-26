@@ -1,6 +1,6 @@
 use bitplane_protocol::session::{
-    AttachmentAckParams, AttachmentError, AttachmentOpenParams, Session, SessionBusyResult,
-    SessionOpenParams, SessionRenameParams, SessionStatus,
+    AttachmentAckParams, AttachmentError, AttachmentOpenParams, Session, SessionAgent,
+    SessionBusyResult, SessionOpenParams, SessionRenameParams, SessionStatus,
 };
 use bitplane_protocol::{ErrorCode, method};
 use serde_json::json;
@@ -164,6 +164,17 @@ fn an_agent_terminal_names_its_kind_and_a_regular_one_has_no_agent() {
             .get("agent")
             .is_none()
     );
+}
+
+#[test]
+fn an_agent_terminal_names_the_agent_session_a_restart_resumes() {
+    let linked = json!({"kind": "claude", "agentSession": "a1"});
+    let decoded: SessionAgent = serde_json::from_value(linked.clone()).unwrap();
+    assert_eq!(decoded.agent_session.as_deref(), Some("a1"));
+    assert_eq!(serde_json::to_value(&decoded).unwrap(), linked);
+
+    let unlinked: SessionAgent = serde_json::from_value(json!({"kind": "claude"})).unwrap();
+    assert_eq!(unlinked.agent_session, None);
 }
 
 #[test]

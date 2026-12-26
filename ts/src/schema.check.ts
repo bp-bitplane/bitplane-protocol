@@ -116,7 +116,7 @@ export type Checks = [
   Expect<Fits<typeof Schemas.Response, Wire.Response_Deserialize>>,
   Expect<Fits<typeof Schemas.RpcError, Wire.RpcError_Deserialize>>,
   Expect<Fits<typeof Schemas.Session, Wire.Session_Deserialize>>,
-  Expect<Fits<typeof Schemas.SessionAgent, Wire.SessionAgent>>,
+  Expect<Fits<typeof Schemas.SessionAgent, Wire.SessionAgent_Deserialize>>,
   Expect<Fits<typeof Schemas.SessionBusyResult, Wire.SessionBusyResult_Deserialize>>,
   Expect<Fits<typeof Schemas.SessionListResult, Wire.SessionListResult_Deserialize>>,
   Expect<Fits<typeof Schemas.SessionOpenAgent, Wire.SessionOpenAgent_Deserialize>>,
