@@ -93,8 +93,13 @@ pub struct Size {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
 pub struct SessionAgent {
     pub kind: AgentKind,
+    /// The agent link: the agent session `session.restart` resumes. Absent
+    /// when a restart starts the agent fresh.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub agent_session: Option<AgentSessionId>,
 }
 
 /// `session.open`: `root` must be an existing directory. `env` is set on top

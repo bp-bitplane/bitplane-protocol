@@ -2409,6 +2409,13 @@
     "SessionAgent": {
       "description": "What an agent terminal runs.",
       "properties": {
+        "agentSession": {
+          "description": "The agent link: the agent session `session.restart` resumes. Absent\nwhen a restart starts the agent fresh.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "kind": {
           "type": "string"
         }

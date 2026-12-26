@@ -74,7 +74,8 @@
           "attachments": 0,
           "name": "claude",
           "agent": {
-            "kind": "claude"
+            "kind": "claude",
+            "agentSession": "a6b1e2c3-d4f5-4a6b-8c7d-9e0f1a2b3c4d"
           }
         }
       }

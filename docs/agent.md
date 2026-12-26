@@ -14,7 +14,7 @@ The module needs `session` (see [Capabilities](handshake#capabilities)). It is a
 - An **agent terminal** is a session opened with `session.open { agent: { kind } }`: its PTY child is the agent itself, with no shell. `Session.agent` marks it. A regular terminal is never tracked, even when the user starts an agent in it by hand.
 - An **agent session** is one conversation of the agent, named by the agent's own id (`agentSession`). One agent terminal runs a succession of them: `/clear`, `/branch` or an in-session resume start a new one.
 - An **agent** is the daemon's record of one agent session: its kind, state, `cwd`, `name`, `lastError`, tracking, and the `session` it runs in. The daemon lists **at most one agent per session**: the one it last started.
-- An agent terminal's **agent link** is the agent session that `session.restart` and a daemon restart resume, and where it ran. The link is daemon state and is not on the wire; a client sees it only through what a relaunch resumes.
+- An agent terminal's **agent link** is the agent session that `session.restart` and a daemon restart resume, and where it ran. `Session.agent.agentSession` is that agent session, absent while there is no link; where it ran is not on the wire.
 - **Tracking** says where an agent's state comes from: `hooks`, the agent reporting each event to the daemon as it happens, or `poll`, the daemon reading the agent's own registry of running agents because the hooks did not load. How hooks reach the daemon is internal to the host and not part of this protocol.
 
 ## Agent lifecycle
@@ -154,18 +154,12 @@ A client that sees a new `instance` **MUST** drop its agent list and call `agent
 1. `agent.list` → `kinds: [{ kind: "claude", available: true }]`.
 2. `session.open { root, agent: { kind: "claude" } }` → the session, `running`, with `agent: { kind: "claude" }`; `session.changed` follows.
 3. `agent.changed`: agent `A`, `idle`, `tracking: "hooks"`, in that session.
-4. The user submits a prompt: `agent.changed` `A` `busy`; then `A` `idle`, and `session.changed` with a new `lastActiveAt`.
-5. The user types `/clear`: `agent.removed { agentSession: A }`, then `agent.changed` agent `B`, `idle`. The link moves to `B` once `B` has a turn.
+4. The user submits a prompt: `agent.changed` `A` `busy`, and `session.changed` with `agent.agentSession: A`; then `A` `idle`, and `session.changed` with a new `lastActiveAt`.
+5. The user types `/clear`: `agent.removed { agentSession: A }`, then `agent.changed` agent `B`, `idle`. The link moves to `B` once `B` has a turn, with a `session.changed`.
 6. The user types `/exit`: `agent.changed` `B` `exited`, `session.changed` `exited`. `session.restart` relaunches resuming `B` (or `A`, if `B` never had a turn): `agent.changed` `resuming`, then `idle`.
 
 See the method's examples in the [Reference](/reference/daemon/agent).
 
 ## Open questions
 
-The boxes above, and:
-
-:::caution Open question
-
-The agent link is not on the wire: a client cannot tell what `session.restart` of an exited agent terminal will resume, or whether it will start fresh.
-
-:::
+The boxes above.

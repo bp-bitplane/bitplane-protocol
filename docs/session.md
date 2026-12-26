@@ -46,7 +46,7 @@ A client that sees a new `instance` **MUST** drop every attachment and offset it
 
 Every session event is **broadcast** to every connection.
 
-- `session.changed` carries the whole session after any change to it: open, restart, exit, rename, title, foreground process, size, root gone, its attachment count, or `lastActiveAt`. A client **SHOULD** replace its copy of the session wholesale.
+- `session.changed` carries the whole session after any change to it: open, restart, exit, rename, title, foreground process, size, root gone, its attachment count, its agent link, or `lastActiveAt`. A client **SHOULD** replace its copy of the session wholesale.
 - `session.removed` follows `session.close`.
 
 A client **MAY** keep its session list current from `session.list` plus these events alone.

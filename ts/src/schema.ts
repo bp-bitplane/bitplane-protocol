@@ -228,6 +228,11 @@ export type AttachmentOpenParams = typeof AttachmentOpenParams.Type;
 
 /** What an agent terminal runs. */
 export const SessionAgent = Schema.Struct({
+  /**
+   * The agent link: the agent session `session.restart` resumes. Absent
+   * when a restart starts the agent fresh.
+   */
+  agentSession: withDefault(Schema.NullOr(Schema.String), null),
   kind: Schema.String,
 });
 export type SessionAgent = typeof SessionAgent.Type;
